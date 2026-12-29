@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Medicatie Kompas" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <title>Medicatie Kompas</title>
   <style>
     :root {
@@ -163,13 +165,39 @@
       margin-bottom: 16px;
     }
 
-    .stat-card {
+    button.stat-card {
+      width: 100%;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: 14px;
       padding: 14px 12px;
       text-align: center;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    button.stat-card:hover {
+      border-color: var(--primary);
+      background: #f9fcfa;
+    }
+
+    button.stat-card.active-filter[data-filter="all"] {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    button.stat-card.active-filter[data-filter="warn"] {
+      border-color: var(--warn);
+      background: #fffbeb;
+    }
+
+    button.stat-card.active-filter[data-filter="danger"] {
+      border-color: var(--danger);
+      background: #fef2f2;
     }
 
     .stat-num {
@@ -187,6 +215,20 @@
       color: var(--muted);
       margin-top: 4px;
       font-weight: 600;
+    }
+
+    .filter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
     }
 
     .section-title {
@@ -241,6 +283,112 @@
       font-size: 0.86rem;
       color: var(--muted);
       margin-top: 3px;
+    }
+
+    .med-alt-box {
+      margin-top: 10px;
+      background: #eff8f5;
+      border: 1px solid #b8dfd3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #0f5132;
+    }
+
+    .med-alt-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #0b5650;
+      margin-bottom: 4px;
+    }
+
+    .med-alt-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #162422;
+      margin-bottom: 6px;
+    }
+
+    .med-alt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .med-alt-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: #3d6359;
+    }
+
+    .med-alt-item strong {
+      font-size: 0.88rem;
+      color: #162422;
+    }
+
+    .sub-form-box {
+      background: #f4f9f7;
+      border: 1px solid #c3dfd6;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .sub-form-box-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin: 0 0 10px;
+    }
+
+    .med-time {
+      font-size: 0.84rem;
+      color: #1e3a5f;
+      background: #eef5fc;
+      border: 1px solid #c9dff5;
+      border-radius: 10px;
+      padding: 5px 9px;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .med-indication {
+      font-size: 0.84rem;
+      color: #4a3f12;
+      background: #fef9e7;
+      border: 1px solid #f2dca0;
+      border-radius: 10px;
+      padding: 5px 9px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .indication-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .med-interactions {
+      font-size: 0.84rem;
+      color: #7c2d12;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 5px 9px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .med-bcfi-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      text-decoration: underline;
     }
 
     .badge {
@@ -518,6 +666,7 @@
       header .top-nav,
       .save-pill,
       .export-bar,
+      .filter-banner,
       .actions,
       .cal-controls button,
       .year-tabs,
@@ -583,7 +732,7 @@
       <div class="header-row">
         <div>
           <h1>Medicatie Kompas</h1>
-          <p id="header-sub">Lege medicatielijst — voor pc en gsm</p>
+          <p id="header-sub">Jouw persoonlijke medicatielijst — voor pc en gsm</p>
         </div>
         <div class="save-pill" id="save-status">Opgeslagen op dit toestel</div>
       </div>
@@ -620,19 +769,24 @@
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-card">
+      <div class="stats" role="group" aria-label="Statusfilters">
+        <button type="button" class="stat-card" data-filter="all" aria-pressed="false" onclick="toggleDashboardFilter('all')">
           <div class="stat-num" id="stat-active">0</div>
           <div class="stat-label">Actief</div>
-        </div>
-        <div class="stat-card">
+        </button>
+        <button type="button" class="stat-card" data-filter="warn" aria-pressed="false" onclick="toggleDashboardFilter('warn')">
           <div class="stat-num warn" id="stat-soon">0</div>
           <div class="stat-label">Binnenkort bestellen</div>
-        </div>
-        <div class="stat-card">
+        </button>
+        <button type="button" class="stat-card" data-filter="danger" aria-pressed="false" onclick="toggleDashboardFilter('danger')">
           <div class="stat-num danger" id="stat-urgent">0</div>
           <div class="stat-label">Dringend</div>
-        </div>
+        </button>
+      </div>
+
+      <div id="filter-banner" class="filter-banner hidden">
+        <span id="filter-banner-text"></span>
+        <button type="button" class="btn-light btn-small" onclick="clearDashboardFilter()">Filter wissen</button>
       </div>
 
       <div id="urgent-box"></div>
@@ -663,23 +817,72 @@
 
         <div class="form-group">
           <label for="f-name">Naam en sterkte</label>
-          <input id="f-name" type="text" placeholder="bv. ASAFLOW 80 mg" />
+          <input id="f-name" type="text" placeholder="bv. ASAFLOW 80 mg" oninput="autoSuggestIndication()" />
+        </div>
+
+        <div class="form-group">
+          <label for="f-indication" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span>Waarvoor voorgeschreven (optioneel)</span>
+            <button type="button" class="btn-soft btn-small" style="padding:4px 9px; font-size:0.78rem;" onclick="applySuggestedIndication(true)">✨ Automatisch invullen</button>
+          </label>
+          <input id="f-indication" type="text" placeholder="bv. hoge bloeddruk, maagzuurremmer, bloedplaatjesremmer" />
+          <div class="indication-hint" id="indication-hint">Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.</div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="f-unit">Eenheid</label>
-            <select id="f-unit">
+            <label for="f-intake-moment">Tijdstip van inname (optioneel)</label>
+            <select id="f-intake-moment">
+              <option value="">— Niet ingesteld —</option>
+              <option value="Voor het ontbijt">Voor het ontbijt</option>
+              <option value="Bij het ontbijt">Bij het ontbijt</option>
+              <option value="Na het ontbijt">Na het ontbijt</option>
+              <option value="Voor het middageten">Voor het middageten</option>
+              <option value="Bij het middageten">Bij het middageten</option>
+              <option value="Na het middageten">Na het middageten</option>
+              <option value="In de loop van de dag (bepaald uur)">In de loop van de dag (bepaald uur)</option>
+              <option value="Voor het avondeten">Voor het avondeten</option>
+              <option value="Bij het avondeten">Bij het avondeten</option>
+              <option value="Na het avondeten">Na het avondeten</option>
+              <option value="Voor het slapen gaan">Voor het slapen gaan</option>
+              <option value="Op een vast uur">Op een vast uur</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-intake-time" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span>Uur van inname (optioneel)</span>
+              <button type="button" class="btn-light btn-small" style="padding:4px 9px; font-size:0.78rem;" onclick="clearIntakeTime()">✕ Wissen</button>
+            </label>
+            <input id="f-intake-time" type="time" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-unit">Eenheid / innamevorm</label>
+            <select id="f-unit" onchange="toggleCustomUnit()">
               <option value="compr">compr (tablet)</option>
               <option value="carpule">carpule</option>
               <option value="capsule">capsule</option>
+              <option value="druppel">druppel</option>
+              <option value="ml">ml (vloeistof)</option>
+              <option value="zakje">zakje</option>
+              <option value="ampul">ampul</option>
+              <option value="pleister">pleister</option>
+              <option value="pufje">pufje</option>
               <option value="stuk">stuk</option>
+              <option value="custom">Andere (zelf invullen)…</option>
             </select>
           </div>
           <div class="form-group">
             <label for="f-daily">Aantal per dag</label>
             <input id="f-daily" type="number" step="0.25" min="0" value="1" />
           </div>
+        </div>
+
+        <div class="form-group hidden" id="custom-unit-group">
+          <label for="f-unit-custom">Eigen eenheid / innamevorm</label>
+          <input id="f-unit-custom" type="text" placeholder="bv. spuit, zetpil, lepel" />
         </div>
 
         <div class="checkbox-row">
@@ -690,24 +893,67 @@
         <div id="stock-fields">
           <div class="form-row">
             <div class="form-group">
-              <label for="f-perbox">Aantal per doos</label>
+              <label for="f-perbox">Aantal per doos / flesje</label>
               <input id="f-perbox" type="number" min="0" value="100" />
             </div>
             <div class="form-group">
-              <label for="f-boxes">Volledige dozen</label>
+              <label for="f-boxes">Volledige dozen / flesjes</label>
               <input id="f-boxes" type="number" min="0" value="1" />
             </div>
           </div>
 
           <div class="form-group">
-            <label for="f-loose">Losse tabletten / stuks (optioneel)</label>
+            <label for="f-loose">Losse tabletten / stuks / ml (optioneel)</label>
             <input id="f-loose" type="number" min="0" value="0" />
           </div>
         </div>
 
         <div class="form-group">
           <label for="f-note">Opmerking (optioneel)</label>
-          <textarea id="f-note" rows="2" placeholder="bv. 's ochtends innemen"></textarea>
+          <textarea id="f-note" rows="2" placeholder="bv. met voldoende water innemen"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="f-interactions">Mogelijke wisselwerkingen / let op samen met (optioneel)</label>
+          <textarea id="f-interactions" rows="2" placeholder="bv. versterkt sufheid met kalmeringsmiddelen; laat nakijken door apotheker"></textarea>
+        </div>
+
+        <div class="sub-form-box">
+          <div class="sub-form-box-title">🔄 Vervangmedicijn (optioneel)</div>
+          <div class="form-group">
+            <label for="f-sub-name">Naam en sterkte</label>
+            <input id="f-sub-name" type="text" placeholder="bv. Alternatief merk 40 mg" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-sub-unit">Soort van inname</label>
+              <select id="f-sub-unit" onchange="toggleSubCustomUnit()">
+                <option value="compr">compr (tablet)</option>
+                <option value="carpule">carpule</option>
+                <option value="capsule">capsule</option>
+                <option value="druppel">druppel</option>
+                <option value="ml">ml (vloeistof)</option>
+                <option value="zakje">zakje</option>
+                <option value="ampul">ampul</option>
+                <option value="pleister">pleister</option>
+                <option value="pufje">pufje</option>
+                <option value="stuk">stuk</option>
+                <option value="custom">Andere (zelf invullen)…</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-sub-perbox">Aantal per doos</label>
+              <input id="f-sub-perbox" type="number" min="0" value="0" />
+            </div>
+          </div>
+          <div class="form-group hidden" id="sub-custom-unit-group">
+            <label for="f-sub-unit-custom">Eigen soort van inname</label>
+            <input id="f-sub-unit-custom" type="text" placeholder="bv. spuit, zetpil, lepel" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="f-sub-boxes">Aantal dozen</label>
+            <input id="f-sub-boxes" type="number" min="0" value="0" />
+          </div>
         </div>
 
         <div class="actions" style="margin-top:14px;">
@@ -788,9 +1034,9 @@
       <div class="card">
         <h2 style="margin:0 0 8px; font-size:1.1rem;">Startlijst terugzetten</h2>
         <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
-          Maakt de lijst weer helemaal leeg zodat je opnieuw kunt beginnen.
+          Zet de lege startlijst opnieuw klaar (zonder vooraf ingevulde medicijnen).
         </p>
-        <button class="btn-danger btn-small" onclick="resetToDefaults()">Lijst leegmaken</button>
+        <button class="btn-danger btn-small" onclick="resetToDefaults()">Standaardlijst herstellen</button>
       </div>
     </section>
   </main>
@@ -799,11 +1045,141 @@
 
   <script>
     const STORAGE_KEY = 'medicatie_kompas_leeg_v1';
+    const STANDARD_UNITS = ['compr', 'carpule', 'capsule', 'druppel', 'ml', 'zakje', 'ampul', 'pleister', 'pufje', 'stuk'];
 
     const DEFAULT_MEDS = [];
 
+    // Offline woordenlijst voor automatische herkenning bij het toevoegen/bewerken van medicijnen
+    const INDICATION_DICT = [
+      { keys: ['asaflow', 'aspirine', 'acetylsalicyl', 'cardioaspirine'], text: 'Bloedplaatjesremmer (preventie van bloedklonters / hart- en herseninfarct)' },
+      { keys: ['belsar', 'olmesartan'], text: 'Hoge bloeddruk (hypertensie), soms ook bij nier- of hartbescherming' },
+      { keys: ['bromazepam', 'lexotan'], text: 'Angst, spanning of (kortdurend) slaapproblemen' },
+      { keys: ['burinex', 'bumetanide'], text: 'Vochtafdrijvend middel (oedeem, o.a. bij hart-, nier- of leverproblemen)' },
+      { keys: ['catapressan', 'clonidine'], text: 'Hoge bloeddruk (soms ook bij andere specifieke indicaties)' },
+      { keys: ['lercanidipine', 'zanidip'], text: 'Hoge bloeddruk (hypertensie)' },
+      { keys: ['hydralazine'], text: 'Vaatverwijdend middel (o.a. bij hoge bloeddruk / hartfalen)' },
+      { keys: ['norbiten', 'baclofen'], text: 'Spierontspanner (spasticiteit)' },
+      { keys: ['pantomed', 'pantoprazol', 'omeprazol', 'esomeprazol', 'nexiam', 'losec'], text: 'Maagzuurremmer (reflux, maagslijmvliesbescherming)' },
+      { keys: ['tamsulosine', 'omnic'], text: 'Plasklachten bij goedaardige prostaatvergroting' },
+      { keys: ['tradonal', 'tramadol'], text: 'Matige tot ernstige pijn' },
+      { keys: ['paracetamol', 'dafalgan', 'perdolan', 'panadol'], text: 'Pijn en koorts' },
+      { keys: ['ibuprofen', 'brufen', 'nurofen', 'naproxen', 'diclofenac', 'voltaren'], text: 'Pijn, koorts en ontstekingen (ontstekingsremmer)' },
+      { keys: ['bisoprolol', 'emcor', 'metoprolol', 'atenolol', 'nebivolol', 'nobiten'], text: 'Hoge bloeddruk, hartslagvertraging of hartfalen' },
+      { keys: ['amlodipine', 'norvasc', 'perindopril', 'coversyl', 'lisinopril', 'ramipril', 'enalapril', 'losartan', 'valsartan', 'cozaar', 'diovan'], text: 'Hoge bloeddruk (hypertensie) of hartfalen' },
+      { keys: ['furosemide', 'lasix', 'torasemide', 'spironolacton'], text: 'Vochtafdrijvend middel (oedeem, hoge bloeddruk of hartfalen)' },
+      { keys: ['atorvastatine', 'lipitor', 'simvastatine', 'rosuvastatine', 'crestor', 'pravastatine'], text: 'Verhoogd cholesterol (bescherming van hart en bloedvaten)' },
+      { keys: ['metformine', 'glucophage', 'gliclazide', 'diamicron', 'insuline', 'jardiance', 'forxiga', 'ozempic'], text: 'Diabetes type 2 / bloedsuikerverlagend' },
+      { keys: ['eliquis', 'apixaban', 'xarelto', 'rivaroxaban', 'marcoumar', 'marevan', 'warfarine', 'clopidogrel', 'plavix'], text: 'Bloedverdunner (preventie van bloedklonters / trombose)' },
+      { keys: ['levothyroxine', 'l-thyroxine', 'euthyrox'], text: 'Traag werkende schildklier (schildklierhormoon)' },
+      { keys: ['amoxicilline', 'augmentin', 'azitromycine', 'ciprofloxacine', 'nitrofurantoine', 'furadantine'], text: 'Antibioticum (bacteriële infectie)' },
+      { keys: ['cetirizine', 'zyrtec', 'loratadine', 'bilastine', 'bellozal', 'desloratadine', 'aerius'], text: 'Allergie (bv. hooikoorts, netelroos)' },
+      { keys: ['salbutamol', 'ventolin', 'symbicort', 'seretide', 'spiriva', 'foster'], text: 'Luchtwegen (astma of COPD)' },
+      { keys: ['movicol', 'macrogol', 'lactulose', 'duphalac'], text: 'Constipatie (laxerend middel)' },
+      { keys: ['imodium', 'loperamide'], text: 'Acute diarree' },
+      { keys: ['domperidon', 'motilium', 'primperan', 'metoclopramide'], text: 'Misselijkheid en braken' },
+      { keys: ['vitamine d', 'd-cure', 'cholecalciferol'], text: 'Vitamine D-tekort / botgezondheid' },
+      { keys: ['zolpidem', 'stilnoct', 'lormetazepam', 'loramet', 'alprazolam', 'xanax', 'diazepam', 'valium'], text: 'Slaapproblemen, angst of spanning' },
+      { keys: ['sertraline', 'escitalopram', 'sipralexa', 'citalopram', 'fluoxetine', 'venlafaxine', 'duloxetine', 'trazodone'], text: 'Depressie, angststoornis of (zenuw)pijn' },
+      { keys: ['lyrica', 'pregabaline', 'gabapentine'], text: 'Zenuwpijn, epilepsie of angststoornis' },
+      { keys: ['allopurinol', 'zyloric', 'colchicine'], text: 'Jicht / verhoogd urinezuur' }
+    ];
+
+    function findSuggestedIndication(medName) {
+      const q = (medName || '').toLowerCase().trim();
+      if (q.length < 3) return '';
+      for (const entry of INDICATION_DICT) {
+        if (entry.keys.some(k => q.includes(k))) {
+          return entry.text;
+        }
+      }
+      return '';
+    }
+
+    let lastAutoFilledIndication = '';
+
+    function autoSuggestIndication() {
+      const name = document.getElementById('f-name').value;
+      const indInput = document.getElementById('f-indication');
+      const hint = document.getElementById('indication-hint');
+      const suggestion = findSuggestedIndication(name);
+      if (suggestion) {
+        if (!indInput.value.trim() || indInput.value.trim() === lastAutoFilledIndication) {
+          indInput.value = suggestion;
+          lastAutoFilledIndication = suggestion;
+        }
+        hint.textContent = 'Suggestie herkend op basis van de naam (algemene indicatie, geen medisch advies).';
+      } else {
+        hint.textContent = 'Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.';
+      }
+    }
+
+    function applySuggestedIndication(showAlertIfMissing = false) {
+      const name = document.getElementById('f-name').value.trim();
+      const suggestion = findSuggestedIndication(name);
+      const indInput = document.getElementById('f-indication');
+      const hint = document.getElementById('indication-hint');
+      if (suggestion) {
+        indInput.value = suggestion;
+        lastAutoFilledIndication = suggestion;
+        hint.textContent = 'Suggestie ingevuld op basis van de naam (algemene indicatie, controleer met bijsluiter/arts).';
+      } else if (showAlertIfMissing) {
+        alert(name ? `Geen automatische indicatie gevonden voor "${name}". Je kunt het veld zelf invullen.` : 'Vul eerst de naam van het medicijn in.');
+      }
+    }
+
     let state = loadState();
     let calYear = new Date().getFullYear();
+    let dashboardFilter = null; // null | 'all' | 'warn' | 'danger'
+
+    function normalizeSub(m) {
+      return {
+        subName: m.subName || (typeof m.substitute === 'string' ? m.substitute : ''),
+        subPerBox: Number(m.subPerBox) || 0,
+        subUnit: m.subUnit || 'compr',
+        subBoxes: Number(m.subBoxes) || 0
+      };
+    }
+
+    function hasSub(m) {
+      return Boolean((m.subName && m.subName.trim()) || Number(m.subPerBox) > 0 || Number(m.subBoxes) > 0);
+    }
+
+    function formatSubLine(m) {
+      if (!hasSub(m)) return '';
+      const parts = [];
+      if (m.subName && m.subName.trim()) parts.push(m.subName.trim());
+      if (Number(m.subPerBox) > 0) parts.push(`${m.subPerBox}/doos`);
+      if (m.subUnit) parts.push(m.subUnit);
+      if (Number(m.subBoxes) > 0) parts.push(`${m.subBoxes} ${Number(m.subBoxes) === 1 ? 'doos' : 'dozen'}`);
+      return parts.join(' · ');
+    }
+
+    function detectComboNotes(activeMeds) {
+      const names = activeMeds.map(m => (m.name || '').toLowerCase());
+      const hasAny = (keys) => names.some(n => keys.some(k => n.includes(k)));
+      const notes = [];
+
+      const bpCount = [
+        hasAny(['belsar', 'olmesartan', 'losartan', 'valsartan', 'perindopril', 'ramipril', 'lisinopril', 'enalapril']),
+        hasAny(['lercanidipine', 'amlodipine', 'nifedipine']),
+        hasAny(['catapressan', 'clonidine']),
+        hasAny(['burinex', 'bumetanide', 'furosemide', 'lasix', 'torasemide', 'spironolacton']),
+        hasAny(['bisoprolol', 'metoprolol', 'atenolol', 'nebivolol'])
+      ].filter(Boolean).length;
+
+      if (bpCount >= 2) {
+        notes.push('Meerdere bloeddruk- of vochtmiddelen tegelijk: verhoogde kans op lage bloeddruk of duizeligheid.');
+      }
+      if (hasAny(['asaflow', 'aspirine', 'eliquis', 'xarelto', 'marcoumar', 'clopidogrel']) &&
+          hasAny(['ibuprofen', 'diclofenac', 'naproxen', 'meloxicam', 'celecoxib'])) {
+        notes.push('Bloedverdunner/plaatjesremmer samen met ontstekingsremmer (NSAID): verhoogde bloedingskans.');
+      }
+      if (hasAny(['bromazepam', 'alprazolam', 'lorazepam', 'diazepam', 'zolpidem', 'lormetazepam']) &&
+          hasAny(['tradonal', 'tramadol', 'oxycodon', 'morfine', 'codeine'])) {
+        notes.push('Kalmerings-/slaapmiddel samen met opioïde pijnstiller: extra sufheid en ademhalingsdemping mogelijk.');
+      }
+      return notes;
+    }
 
     function loadState() {
       try {
@@ -813,14 +1189,21 @@
           if (parsed && Array.isArray(parsed.meds)) {
             return {
               reserveDays: Number(parsed.reserveDays) || 14,
-              meds: parsed.meds
+              meds: parsed.meds.map(m => ({
+                ...m,
+                ...normalizeSub(m),
+                indication: (m.indication && m.indication.trim()) ? m.indication : findSuggestedIndication(m.name),
+                intakeMoment: m.intakeMoment || '',
+                intakeTime: m.intakeTime || '',
+              interactions: m.interactions || ''
+              }))
             };
           }
         }
       } catch (e) {}
       return {
         reserveDays: 14,
-        meds: JSON.parse(JSON.stringify(DEFAULT_MEDS))
+        meds: []
       };
     }
 
@@ -848,6 +1231,13 @@
       const mm = String(date.getMonth() + 1).padStart(2, '0');
       const yyyy = date.getFullYear();
       return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function formatIntake(med) {
+      const parts = [];
+      if (med.intakeMoment) parts.push(med.intakeMoment);
+      if (med.intakeTime) parts.push(`om ${med.intakeTime}`);
+      return parts.join(' ');
     }
 
     function calcMed(med) {
@@ -887,6 +1277,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function toggleDashboardFilter(filter) {
+      if (dashboardFilter === filter) {
+        dashboardFilter = null;
+      } else {
+        dashboardFilter = filter;
+      }
+      renderDashboard();
+    }
+
+    function clearDashboardFilter() {
+      dashboardFilter = null;
+      renderDashboard();
+    }
+
     function renderDashboard() {
       const active = sortAlpha(state.meds.filter(m => !m.archived));
       let soonCount = 0;
@@ -904,23 +1308,83 @@
       document.getElementById('stat-soon').textContent = soonCount;
       document.getElementById('stat-urgent').textContent = urgentCount;
 
-      const urgentBox = document.getElementById('urgent-box');
-      if (urgentNames.length > 0) {
-        urgentBox.innerHTML = `<div class="fab-note" style="background:#fee2e2; border-color:#fca5a5; color:#991b1b;">
-          <strong>Let op:</strong> bestel binnenkort <strong>${urgentNames.join(', ')}</strong> (reserve: ${state.reserveDays} dagen).
-        </div>`;
+      document.querySelectorAll('.stats .stat-card').forEach(btn => {
+        const f = btn.dataset.filter;
+        const isSelected = dashboardFilter === f;
+        btn.classList.toggle('active-filter', isSelected);
+        btn.setAttribute('aria-pressed', String(isSelected));
+      });
+
+      const filtered = enriched.filter(({ calc }) => {
+        if (!dashboardFilter || dashboardFilter === 'all') return true;
+        return calc.status === dashboardFilter;
+      });
+
+      const banner = document.getElementById('filter-banner');
+      const bannerText = document.getElementById('filter-banner-text');
+      if (dashboardFilter) {
+        const labels = {
+          all: 'Alle actieve medicijnen',
+          warn: 'Binnenkort bestellen',
+          danger: 'Dringend bestellen'
+        };
+        bannerText.innerHTML = `Filter actief: <strong>${labels[dashboardFilter]}</strong> (${filtered.length} van ${enriched.length})`;
+        banner.classList.remove('hidden');
       } else {
-        urgentBox.innerHTML = '';
+        banner.classList.add('hidden');
       }
 
+      const comboNotes = detectComboNotes(active);
+      const urgentBox = document.getElementById('urgent-box');
+      let alertHtml = '';
+      if (urgentNames.length > 0) {
+        alertHtml += `<div class="fab-note" style="background:#fee2e2; border-color:#fca5a5; color:#991b1b;">
+          <strong>Let op:</strong> bestel binnenkort <strong>${urgentNames.join(', ')}</strong> (reserve: ${state.reserveDays} dagen).
+        </div>`;
+      }
+      if (comboNotes.length > 0) {
+        alertHtml += `<div class="fab-note" style="background:#fff7ed; border-color:#fed7aa; color:#7c2d12;">
+          <strong>Combinatie-aandachtspunt (algemeen geheugensteuntje):</strong> ${comboNotes.map(n => escapeHtml(n)).join(' ')} Laat je volledige lijst nakijken door je apotheker of arts.
+        </div>`;
+      }
+      urgentBox.innerHTML = alertHtml;
+
       const list = document.getElementById('med-list');
-      if (enriched.length === 0) {
-        list.innerHTML = `<div class="card empty" style="grid-column:1/-1;">Nog geen medicijnen toegevoegd. Tik op <strong>+ Nieuw medicijn</strong> om te starten.</div>`;
+      if (filtered.length === 0) {
+        const emptyMsg = dashboardFilter && dashboardFilter !== 'all'
+          ? `Geen medicijnen met de status <strong>${dashboardFilter === 'danger' ? 'Dringend bestellen' : 'Binnenkort bestellen'}</strong>.`
+          : `Nog geen medicijnen toegevoegd. Tik op <strong>+ Nieuw medicijn</strong> om te starten.`;
+        list.innerHTML = `<div class="card empty" style="grid-column:1/-1;">${emptyMsg}</div>`;
         return;
       }
 
-      list.innerHTML = enriched.map(({ med, calc }) => {
+      list.innerHTML = filtered.map(({ med, calc }) => {
+        const intakeStr = formatIntake(med);
+        const indHtml = med.indication ? `<div class="med-indication">💡 ${escapeHtml(med.indication)}</div>` : '';
+        const intakeHtml = intakeStr ? `<div class="med-time">🕒 ${escapeHtml(intakeStr)}</div>` : '';
         const noteHtml = med.note ? `<div class="med-sub" style="margin-top:4px;">📝 ${escapeHtml(med.note)}</div>` : '';
+        const interHtml = med.interactions ? `<div class="med-interactions">⚠️ ${escapeHtml(med.interactions)}</div>` : '';
+        const bcfiHtml = `<a class="med-bcfi-link" href="https://www.bcfi.be/nl/chapters" target="_blank" rel="noopener noreferrer">BCFI Repertorium openen</a>`;
+        const subBoxHtml = hasSub(med) ? `
+          <div class="med-alt-box">
+            <div class="med-alt-title">🔄 Vervangmedicijn</div>
+            ${med.subName ? `<div class="med-alt-name">${escapeHtml(med.subName)}</div>` : ''}
+            <div class="med-alt-grid">
+              <div class="med-alt-item">
+                <span>Soort inname</span>
+                <strong>${escapeHtml(med.subUnit || '—')}</strong>
+              </div>
+              <div class="med-alt-item">
+                <span>Per doos</span>
+                <strong>${Number(med.subPerBox) > 0 ? med.subPerBox : '—'}</strong>
+              </div>
+              <div class="med-alt-item">
+                <span>Aantal dozen</span>
+                <strong>${Number(med.subBoxes) > 0 ? med.subBoxes : '—'}</strong>
+              </div>
+            </div>
+          </div>
+        ` : '';
         return `
           <div class="card">
             <div>
@@ -930,7 +1394,11 @@
                   <div class="med-sub">
                     ${med.asNeeded ? 'Alleen indien nodig' : `${med.dailyDose} ${escapeHtml(med.unit)} per dag · ${med.perBox} per doos`}
                   </div>
+                  ${indHtml}
+                  ${intakeHtml}
                   ${noteHtml}
+                  ${interHtml}
+                  ${bcfiHtml}
                 </div>
                 <span class="badge ${calc.status}">${calc.statusText}</span>
               </div>
@@ -955,6 +1423,7 @@
                   </div>
                 </div>
               `}
+              ${subBoxHtml}
             </div>
 
             <div class="actions">
@@ -981,17 +1450,53 @@
       renderDashboard();
     }
 
+    function toggleCustomUnit() {
+      const isCustom = document.getElementById('f-unit').value === 'custom';
+      document.getElementById('custom-unit-group').classList.toggle('hidden', !isCustom);
+      if (isCustom) {
+        document.getElementById('f-unit-custom').focus();
+      }
+    }
+
+    function toggleSubCustomUnit() {
+      const isCustom = document.getElementById('f-sub-unit').value === 'custom';
+      document.getElementById('sub-custom-unit-group').classList.toggle('hidden', !isCustom);
+      if (isCustom) {
+        document.getElementById('f-sub-unit-custom').focus();
+      }
+    }
+
+    function clearIntakeTime() {
+      const el = document.getElementById('f-intake-time');
+      el.value = '';
+      el.blur();
+    }
+
     function openAddForm() {
       document.getElementById('form-title').textContent = 'Medicijn toevoegen';
       document.getElementById('f-id').value = '';
       document.getElementById('f-name').value = '';
+      document.getElementById('f-indication').value = '';
+      lastAutoFilledIndication = '';
+      document.getElementById('indication-hint').textContent = 'Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.';
+      document.getElementById('f-sub-name').value = '';
+      document.getElementById('f-sub-unit').value = 'compr';
+      document.getElementById('f-sub-unit-custom').value = '';
+      toggleSubCustomUnit();
+      document.getElementById('f-sub-perbox').value = '0';
+      document.getElementById('f-sub-boxes').value = '0';
+      document.getElementById('f-intake-moment').value = '';
+      clearIntakeTime();
       document.getElementById('f-unit').value = 'compr';
+      document.getElementById('f-unit-custom').value = '';
+      toggleCustomUnit();
       document.getElementById('f-daily').value = '1';
       document.getElementById('f-asneeded').checked = false;
       document.getElementById('f-perbox').value = '100';
       document.getElementById('f-boxes').value = '1';
       document.getElementById('f-loose').value = '0';
       document.getElementById('f-note').value = '';
+      document.getElementById('f-interactions').value = '';
       toggleAsNeeded();
       switchView('form');
     }
@@ -1002,13 +1507,41 @@
       document.getElementById('form-title').textContent = 'Medicijn aanpassen';
       document.getElementById('f-id').value = m.id;
       document.getElementById('f-name').value = m.name;
-      document.getElementById('f-unit').value = m.unit || 'compr';
+      document.getElementById('f-indication').value = m.indication || '';
+      lastAutoFilledIndication = '';
+      document.getElementById('indication-hint').textContent = 'Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.';
+      document.getElementById('f-sub-name').value = m.subName || m.substitute || '';
+      const su = m.subUnit || 'compr';
+      if (STANDARD_UNITS.includes(su)) {
+        document.getElementById('f-sub-unit').value = su;
+        document.getElementById('f-sub-unit-custom').value = '';
+      } else {
+        document.getElementById('f-sub-unit').value = 'custom';
+        document.getElementById('f-sub-unit-custom').value = su;
+      }
+      toggleSubCustomUnit();
+      document.getElementById('f-sub-perbox').value = m.subPerBox || 0;
+      document.getElementById('f-sub-boxes').value = m.subBoxes || 0;
+      document.getElementById('f-intake-moment').value = m.intakeMoment || '';
+      document.getElementById('f-intake-time').value = m.intakeTime ? m.intakeTime : '';
+
+      const u = m.unit || 'compr';
+      if (STANDARD_UNITS.includes(u)) {
+        document.getElementById('f-unit').value = u;
+        document.getElementById('f-unit-custom').value = '';
+      } else {
+        document.getElementById('f-unit').value = 'custom';
+        document.getElementById('f-unit-custom').value = u;
+      }
+      toggleCustomUnit();
+
       document.getElementById('f-daily').value = m.dailyDose;
       document.getElementById('f-asneeded').checked = !!m.asNeeded;
       document.getElementById('f-perbox').value = m.perBox;
       document.getElementById('f-boxes').value = m.boxes;
       document.getElementById('f-loose').value = m.loose || 0;
       document.getElementById('f-note').value = m.note || '';
+      document.getElementById('f-interactions').value = m.interactions || '';
       toggleAsNeeded();
       switchView('form');
     }
@@ -1025,18 +1558,38 @@
         alert('Vul eerst de naam van het medicijn in.');
         return;
       }
+      const selectedUnit = document.getElementById('f-unit').value;
+      let unit = selectedUnit;
+      if (selectedUnit === 'custom') {
+        unit = document.getElementById('f-unit-custom').value.trim();
+        if (!unit) {
+          alert('Vul eerst je eigen eenheid / innamevorm in.');
+          return;
+        }
+      }
+
       const asNeeded = document.getElementById('f-asneeded').checked;
       const obj = {
         id: id || ('m_' + Date.now()),
         name,
-        unit: document.getElementById('f-unit').value,
+        indication: document.getElementById('f-indication').value.trim(),
+        subName: document.getElementById('f-sub-name').value.trim(),
+        subUnit: (document.getElementById('f-sub-unit').value === 'custom'
+          ? (document.getElementById('f-sub-unit-custom').value.trim() || 'compr')
+          : document.getElementById('f-sub-unit').value),
+        subPerBox: parseInt(document.getElementById('f-sub-perbox').value, 10) || 0,
+        subBoxes: parseInt(document.getElementById('f-sub-boxes').value, 10) || 0,
+        intakeMoment: document.getElementById('f-intake-moment').value,
+        intakeTime: document.getElementById('f-intake-time').value,
+        unit,
         dailyDose: asNeeded ? 0 : (parseFloat(document.getElementById('f-daily').value) || 0),
         perBox: asNeeded ? 0 : (parseInt(document.getElementById('f-perbox').value, 10) || 0),
         boxes: asNeeded ? 0 : (parseInt(document.getElementById('f-boxes').value, 10) || 0),
         loose: asNeeded ? 0 : (parseInt(document.getElementById('f-loose').value, 10) || 0),
         asNeeded,
         archived: false,
-        note: document.getElementById('f-note').value.trim()
+        note: document.getElementById('f-note').value.trim(),
+        interactions: document.getElementById('f-interactions').value.trim()
       };
 
       if (id) {
@@ -1187,6 +1740,7 @@
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
       const c = calcMed(m);
+      const intakeStr = formatIntake(m);
       const area = document.getElementById('single-print-area');
       area.innerHTML = `
         <div style="font-family:Arial,sans-serif; color:#162422;">
@@ -1196,6 +1750,9 @@
             <h2 style="margin:0 0 6px; font-size:20px;">${escapeHtml(m.name)}</h2>
             <p style="margin:0 0 14px; font-size:14px;"><strong>Status:</strong> ${c.statusText}</p>
             <table style="width:100%; border-collapse:collapse; font-size:14px;">
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Waarvoor voorgeschreven</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.indication ? escapeHtml(m.indication) : '—'}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Vervangmedicijn</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${hasSub(m) ? escapeHtml(formatSubLine(m)) : '—'}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Tijdstip van inname</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${intakeStr ? escapeHtml(intakeStr) : '—'}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Dagelijkse inname</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Aantal per doos</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : m.perBox}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad in huis</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
@@ -1203,6 +1760,8 @@
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Bestellen tegen</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.orderDate)}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad op rond</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.endDate)}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Opmerking</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.note ? escapeHtml(m.note) : '—'}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Wisselwerkingen / combinaties</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.interactions ? escapeHtml(m.interactions) : '—'}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>BCFI Repertorium</strong></td><td style="padding:8px; border:1px solid #dce5e3;">https://www.bcfi.be/nl/chapters</td></tr>
             </table>
           </div>
         </div>
@@ -1234,12 +1793,16 @@
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
       const c = calcMed(m);
+      const intakeStr = formatIntake(m);
       const safeName = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       const body = `
         <h1 style="color:#0f766e;">Medicatie Kompas — ${escapeHtml(m.name)}</h1>
         <p style="color:#5c6f6b;">Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen</p>
         <table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse; width:100%; border-color:#cbd5e1;">
           <tr><th align="left" style="background:#e6f4f1;">Status</th><td>${c.statusText}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Waarvoor voorgeschreven</th><td>${m.indication ? escapeHtml(m.indication) : '—'}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Vervangmedicijn</th><td>${hasSub(m) ? escapeHtml(formatSubLine(m)) : '—'}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Tijdstip van inname</th><td>${intakeStr ? escapeHtml(intakeStr) : '—'}</td></tr>
           <tr><th align="left" style="background:#e6f4f1;">Dagelijkse inname</th><td>${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
           <tr><th align="left" style="background:#e6f4f1;">Aantal per doos</th><td>${m.asNeeded ? '—' : m.perBox}</td></tr>
           <tr><th align="left" style="background:#e6f4f1;">Voorraad in huis</th><td>${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
@@ -1247,6 +1810,8 @@
           <tr><th align="left" style="background:#e6f4f1;">Bestellen tegen</th><td>${fmtDate(c.orderDate)}</td></tr>
           <tr><th align="left" style="background:#e6f4f1;">Voorraad op rond</th><td>${fmtDate(c.endDate)}</td></tr>
           <tr><th align="left" style="background:#e6f4f1;">Opmerking</th><td>${m.note ? escapeHtml(m.note) : '—'}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Wisselwerkingen / combinaties</th><td>${m.interactions ? escapeHtml(m.interactions) : '—'}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">BCFI Repertorium</th><td>https://www.bcfi.be/nl/chapters</td></tr>
         </table>
       `;
       downloadWordDoc(`medicijn-${safeName || 'fiche'}.doc`, body);
@@ -1256,9 +1821,11 @@
       const active = sortAlpha(state.meds.filter(m => !m.archived));
       const rows = active.map(m => {
         const c = calcMed(m);
+        const intakeStr = formatIntake(m);
         return `
           <tr>
-            <td><strong>${escapeHtml(m.name)}</strong>${m.note ? `<br/><span style="color:#5c6f6b;font-size:11px;">${escapeHtml(m.note)}</span>` : ''}</td>
+            <td><strong>${escapeHtml(m.name)}</strong>${m.indication ? `<br/><span style="color:#4a3f12;font-size:11px;">Indicatie: ${escapeHtml(m.indication)}</span>` : ''}${hasSub(m) ? `<br/><span style="color:#0f5132;font-size:11px;">Vervang: ${escapeHtml(formatSubLine(m))}</span>` : ''}${m.note ? `<br/><span style="color:#5c6f6b;font-size:11px;">${escapeHtml(m.note)}</span>` : ''}${m.interactions ? `<br/><span style="color:#7c2d12;font-size:11px;">Let op: ${escapeHtml(m.interactions)}</span>` : ''}<br/><a href="https://www.bcfi.be/nl/chapters" style="font-size:11px;color:#0f766e;">BCFI Repertorium</a></td>
+            <td>${intakeStr ? escapeHtml(intakeStr) : '—'}</td>
             <td>${m.asNeeded ? 'Indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)}`}</td>
             <td>${m.asNeeded ? '—' : m.perBox}</td>
             <td>${m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''} (${c.total})`}</td>
@@ -1275,6 +1842,7 @@
         <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; border-color:#cbd5e1; font-size:12px;">
           <tr style="background:#0f766e; color:#ffffff;">
             <th align="left">Geneesmiddel</th>
+            <th align="left">Tijdstip</th>
             <th align="left">Per dag</th>
             <th align="left">Per doos</th>
             <th align="left">Voorraad</th>
@@ -1283,7 +1851,7 @@
             <th align="left">Op rond</th>
             <th align="left">Status</th>
           </tr>
-          ${rows || '<tr><td colspan="8">Geen medicijnen in de lijst.</td></tr>'}
+          ${rows || '<tr><td colspan="9">Geen medicijnen in de lijst.</td></tr>'}
         </table>
       `;
       downloadWordDoc(`medicatie-kompas-overzicht-${fmtDate(startOfToday())}.doc`, body);
@@ -1358,7 +1926,13 @@
           if (!parsed || !Array.isArray(parsed.meds)) throw new Error();
           state = {
             reserveDays: Number(parsed.reserveDays) || 14,
-            meds: parsed.meds
+            meds: parsed.meds.map(m => ({
+              ...m,
+              ...normalizeSub(m),
+              indication: (m.indication && m.indication.trim()) ? m.indication : findSuggestedIndication(m.name),
+              intakeMoment: m.intakeMoment || '',
+              intakeTime: m.intakeTime || ''
+            }))
           };
           persistState('Back-up hersteld');
           renderSettings();
@@ -1372,12 +1946,12 @@
     }
 
     function resetToDefaults() {
-      if (!confirm('Alle medicijnen wissen en een lege lijst herstellen?')) return;
+      if (!confirm('De lege standaardlijst terugzetten? Eventuele eigen wijzigingen worden overschreven.')) return;
       state = {
         reserveDays: 14,
         meds: JSON.parse(JSON.stringify(DEFAULT_MEDS))
       };
-      persistState('Lijst leeggemaakt');
+      persistState('Standaardlijst hersteld');
       renderSettings();
     }
 
