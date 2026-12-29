@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Medicatie Kompas" />
+  <title>Medicatie Kompas</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text: #162422;
+      --muted: #5c6f6b;
+      --primary: #0f766e;
+      --primary-dark: #0b5650;
+      --primary-soft: #e6f4f1;
+      --border: #dce5e3;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 35, 32, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 36px;
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 18px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      opacity: 0.92;
+    }
+
+    .save-pill {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* NAVIGATIEBALK BOVENAAN */
+    .top-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      background: rgba(11, 86, 80, 0.55);
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: rgba(255,255,255,0.88);
+      border-radius: 10px;
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* EXPORT / PRINTBALK OP ELK BLAD */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eef6f4;
+      border: 1px solid #cce3de;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .export-bar span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .export-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .stat-num.warn { color: var(--warn); }
+    .stat-num.danger { color: var(--danger); }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 18px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .med-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .med-grid-cards .card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .med-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .med-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .med-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.neutral { background: #e8eeec; color: #3d524e; }
+
+    .med-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+      background: #f8fbfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .info-item strong {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      transition: transform 0.05s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-light {
+      background: #eef3f2;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-small {
+      padding: 7px 10px;
+      font-size: 0.83rem;
+    }
+
+    .btn-trash {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 7px 10px;
+      font-size: 0.98rem;
+      line-height: 1;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fab-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #eef6f4;
+      border: 1px solid #cce3de;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 11px 12px;
+      border: 1px solid #c6d4d1;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      transform: scale(1.2);
+      margin-right: 8px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    /* KALENDER STIJLEN */
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cal-year {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .year-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .year-tab {
+      background: #eef3f2;
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .year-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .calendar-months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .month-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .month-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .month-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .month-count.none {
+      background: #f1f5f4;
+      color: var(--muted);
+    }
+
+    .cal-event {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e6eeec;
+      font-size: 0.87rem;
+    }
+
+    .cal-event:last-child { border-bottom: none; }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.94rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ALGEMENE PRINT-STIJLEN (PDF / PRINTER) */
+    #single-print-area {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding-bottom: 0 !important;
+      }
+      header .top-nav,
+      .save-pill,
+      .export-bar,
+      .actions,
+      .cal-controls button,
+      .year-tabs,
+      .cal-legend label,
+      .section-title button,
+      button {
+        display: none !important;
+      }
+      header {
+        position: static !important;
+        background: #fff !important;
+        color: #162422 !important;
+        box-shadow: none !important;
+        border-bottom: 2px solid #0f766e;
+        padding: 0 0 10px 0 !important;
+        margin-bottom: 14px !important;
+      }
+      .card, .month-card, .stat-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .med-grid-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .calendar-months-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      body.print-single header,
+      body.print-single main {
+        display: none !important;
+      }
+      body.print-single #single-print-area {
+        display: block !important;
+        padding: 16px;
+      }
+    }
+
+    /* MOBIELE AANPASSINGEN */
+    @media (max-width: 820px) {
+      .med-grid-cards,
+      .calendar-months-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-btn {
+        font-size: 0.85rem;
+        padding: 9px 6px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-row">
+        <div>
+          <h1>Medicatie Kompas</h1>
+          <p id="header-sub">Lege medicatielijst — voor pc en gsm</p>
+        </div>
+        <div class="save-pill" id="save-status">Opgeslagen op dit toestel</div>
+      </div>
+
+      <nav class="top-nav" aria-label="Hoofdnavigatie">
+        <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">
+          <span>💊</span>
+          <span>Overzicht</span>
+        </button>
+        <button class="nav-btn" id="nav-form" onclick="openAddForm()">
+          <span>➕</span>
+          <span>Toevoegen</span>
+        </button>
+        <button class="nav-btn" id="nav-calendar" onclick="switchView('calendar')">
+          <span>📅</span>
+          <span>Kalender</span>
+        </button>
+        <button class="nav-btn" id="nav-settings" onclick="switchView('settings')">
+          <span>⚙️</span>
+          <span>Instellingen</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- OVERZICHT -->
+    <section id="view-dashboard">
+      <div class="export-bar">
+        <span>Overzicht afdrukken of opslaan (alfabetisch)</span>
+        <div class="export-btns">
+          <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
+          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-active">0</div>
+          <div class="stat-label">Actief</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num warn" id="stat-soon">0</div>
+          <div class="stat-label">Binnenkort bestellen</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num danger" id="stat-urgent">0</div>
+          <div class="stat-label">Dringend</div>
+        </div>
+      </div>
+
+      <div id="urgent-box"></div>
+
+      <div class="section-title">
+        <span>Mijn medicijnen (alfabetisch A–Z)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-soft btn-small" onclick="switchView('calendar')">📅 Bekijk kalender</button>
+          <button class="btn-primary btn-small" onclick="openAddForm()">+ Nieuw medicijn</button>
+        </div>
+      </div>
+      <div id="med-list" class="med-grid-cards"></div>
+    </section>
+
+    <!-- TOEVOEGEN / BEWERKEN -->
+    <section id="view-form" class="hidden">
+      <div class="export-bar" style="max-width:720px; margin:0 auto 14px;">
+        <span>Formulier afdrukken of opslaan</span>
+        <div class="export-btns">
+          <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
+          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:720px; margin:0 auto;">
+        <h2 id="form-title" style="margin:0 0 14px; font-size:1.2rem;">Medicijn toevoegen</h2>
+        <input type="hidden" id="f-id" />
+
+        <div class="form-group">
+          <label for="f-name">Naam en sterkte</label>
+          <input id="f-name" type="text" placeholder="bv. ASAFLOW 80 mg" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-unit">Eenheid</label>
+            <select id="f-unit">
+              <option value="compr">compr (tablet)</option>
+              <option value="carpule">carpule</option>
+              <option value="capsule">capsule</option>
+              <option value="stuk">stuk</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-daily">Aantal per dag</label>
+            <input id="f-daily" type="number" step="0.25" min="0" value="1" />
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input id="f-asneeded" type="checkbox" onchange="toggleAsNeeded()" />
+          <label for="f-asneeded" style="margin:0; cursor:pointer;">Alleen indien nodig (geen vaste voorraadwaarschuwing)</label>
+        </div>
+
+        <div id="stock-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-perbox">Aantal per doos</label>
+              <input id="f-perbox" type="number" min="0" value="100" />
+            </div>
+            <div class="form-group">
+              <label for="f-boxes">Volledige dozen</label>
+              <input id="f-boxes" type="number" min="0" value="1" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-loose">Losse tabletten / stuks (optioneel)</label>
+            <input id="f-loose" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-note">Opmerking (optioneel)</label>
+          <textarea id="f-note" rows="2" placeholder="bv. 's ochtends innemen"></textarea>
+        </div>
+
+        <div class="actions" style="margin-top:14px;">
+          <button class="btn-primary" style="flex:1;" onclick="saveMed()">Opslaan</button>
+          <button class="btn-light" onclick="switchView('dashboard')">Annuleren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KALENDER (MEERDERE JAREN & ALLE 12 MAANDEN) -->
+    <section id="view-calendar" class="hidden">
+      <div class="export-bar">
+        <span>Kalender afdrukken of opslaan</span>
+        <div class="export-btns">
+          <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
+          <button class="btn-soft btn-small" onclick="exportCalendarWord()">📄 Word (.doc)</button>
+        </div>
+      </div>
+
+      <div class="cal-controls">
+        <button class="btn-light btn-small" onclick="changeYear(-1)">‹ Vorig jaar</button>
+        <div class="cal-year" id="cal-year-label">2026</div>
+        <button class="btn-light btn-small" onclick="changeYear(1)">Volgend jaar ›</button>
+      </div>
+
+      <div class="year-tabs" id="year-tabs"></div>
+
+      <div class="cal-legend">
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="badge warn">Bestellen</span>
+          <span class="badge danger">Voorraad op</span>
+        </div>
+        <label style="display:flex; align-items:center; gap:6px; margin:0; font-size:0.84rem; cursor:pointer;">
+          <input type="checkbox" id="cal-show-empty" checked onchange="renderCalendar()" style="margin:0; transform:scale(1.05);" />
+          Toon ook lege maanden
+        </label>
+      </div>
+
+      <div id="calendar-list" class="calendar-months-grid"></div>
+    </section>
+
+    <!-- INSTELLINGEN -->
+    <section id="view-settings" class="hidden">
+      <div class="export-bar">
+        <span>Overzicht & archief afdrukken of opslaan</span>
+        <div class="export-btns">
+          <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
+          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:1.1rem;">Bestelreserve</h2>
+        <div class="form-group">
+          <label for="s-reserve">Aantal dagen vooraf waarschuwen</label>
+          <input id="s-reserve" type="number" min="1" max="90" value="14" />
+        </div>
+        <button class="btn-primary" onclick="saveReserve()">Reserve opslaan</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px; font-size:1.1rem;">Back-up maken of terugzetten</h2>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+          Gebruik dit om je lijst over te zetten tussen gsm en pc of als reservekopie.
+        </p>
+        <div class="actions">
+          <button class="btn-soft" onclick="exportBackup()">Back-up downloaden</button>
+          <button class="btn-light" onclick="document.getElementById('import-file').click()">Back-up terugzetten</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px; font-size:1.1rem;">Archief</h2>
+        <div id="archive-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:1.1rem;">Startlijst terugzetten</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+          Maakt de lijst weer helemaal leeg zodat je opnieuw kunt beginnen.
+        </p>
+        <button class="btn-danger btn-small" onclick="resetToDefaults()">Lijst leegmaken</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="single-print-area"></div>
+
+  <script>
+    const STORAGE_KEY = 'medicatie_kompas_leeg_v1';
+
+    const DEFAULT_MEDS = [];
+
+    let state = loadState();
+    let calYear = new Date().getFullYear();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.meds)) {
+            return {
+              reserveDays: Number(parsed.reserveDays) || 14,
+              meds: parsed.meds
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        reserveDays: 14,
+        meds: JSON.parse(JSON.stringify(DEFAULT_MEDS))
+      };
+    }
+
+    function persistState(msg = 'Opgeslagen op dit toestel') {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const pill = document.getElementById('save-status');
+      pill.textContent = msg;
+      setTimeout(() => { pill.textContent = 'Opgeslagen op dit toestel'; }, 1800);
+    }
+
+    function startOfToday() {
+      const d = new Date();
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function addDays(date, days) {
+      const res = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+      res.setDate(res.getDate() + Math.floor(days));
+      return res;
+    }
+
+    function fmtDate(date) {
+      if (!date) return '—';
+      const dd = String(date.getDate()).padStart(2, '0');
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const yyyy = date.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function calcMed(med) {
+      const total = (Number(med.boxes) || 0) * (Number(med.perBox) || 0) + (Number(med.loose) || 0);
+      if (med.asNeeded || !med.dailyDose || Number(med.dailyDose) <= 0) {
+        return { total, daysLeft: null, endDate: null, orderDate: null, status: 'neutral', statusText: 'Indien nodig' };
+      }
+      const daysLeft = Math.floor(total / Number(med.dailyDose));
+      const today = startOfToday();
+      const endDate = addDays(today, daysLeft);
+      const orderDate = addDays(endDate, -state.reserveDays);
+
+      let status = 'ok';
+      let statusText = 'Voldoende';
+      if (daysLeft <= state.reserveDays) {
+        status = 'danger';
+        statusText = 'Dringend bestellen';
+      } else if (daysLeft <= state.reserveDays + 21) {
+        status = 'warn';
+        statusText = 'Binnenkort bestellen';
+      }
+      return { total, daysLeft, endDate, orderDate, status, statusText };
+    }
+
+    function sortAlpha(arr) {
+      return arr.slice().sort((a, b) => a.name.localeCompare(b.name, 'nl', { sensitivity: 'base' }));
+    }
+
+    function switchView(view) {
+      ['dashboard', 'form', 'calendar', 'settings'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+        document.getElementById('nav-' + v).classList.toggle('active', v === view);
+      });
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'calendar') renderCalendar();
+      if (view === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDashboard() {
+      const active = sortAlpha(state.meds.filter(m => !m.archived));
+      let soonCount = 0;
+      let urgentCount = 0;
+      const urgentNames = [];
+
+      const enriched = active.map(m => {
+        const c = calcMed(m);
+        if (c.status === 'danger') { urgentCount++; urgentNames.push(m.name); }
+        if (c.status === 'warn') soonCount++;
+        return { med: m, calc: c };
+      });
+
+      document.getElementById('stat-active').textContent = active.length;
+      document.getElementById('stat-soon').textContent = soonCount;
+      document.getElementById('stat-urgent').textContent = urgentCount;
+
+      const urgentBox = document.getElementById('urgent-box');
+      if (urgentNames.length > 0) {
+        urgentBox.innerHTML = `<div class="fab-note" style="background:#fee2e2; border-color:#fca5a5; color:#991b1b;">
+          <strong>Let op:</strong> bestel binnenkort <strong>${urgentNames.join(', ')}</strong> (reserve: ${state.reserveDays} dagen).
+        </div>`;
+      } else {
+        urgentBox.innerHTML = '';
+      }
+
+      const list = document.getElementById('med-list');
+      if (enriched.length === 0) {
+        list.innerHTML = `<div class="card empty" style="grid-column:1/-1;">Nog geen medicijnen toegevoegd. Tik op <strong>+ Nieuw medicijn</strong> om te starten.</div>`;
+        return;
+      }
+
+      list.innerHTML = enriched.map(({ med, calc }) => {
+        const noteHtml = med.note ? `<div class="med-sub" style="margin-top:4px;">📝 ${escapeHtml(med.note)}</div>` : '';
+        return `
+          <div class="card">
+            <div>
+              <div class="med-top">
+                <div>
+                  <h3 class="med-name">${escapeHtml(med.name)}</h3>
+                  <div class="med-sub">
+                    ${med.asNeeded ? 'Alleen indien nodig' : `${med.dailyDose} ${escapeHtml(med.unit)} per dag · ${med.perBox} per doos`}
+                  </div>
+                  ${noteHtml}
+                </div>
+                <span class="badge ${calc.status}">${calc.statusText}</span>
+              </div>
+
+              ${med.asNeeded ? '' : `
+                <div class="med-grid">
+                  <div class="info-item">
+                    <span>In huis</span>
+                    <strong>${med.boxes} ${med.boxes === 1 ? 'doos' : 'dozen'}${med.loose > 0 ? ` + ${med.loose} los` : ''} (${calc.total} st)</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Nog voor</span>
+                    <strong>${calc.daysLeft} dagen</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Bestellen tegen</span>
+                    <strong>${fmtDate(calc.orderDate)}</strong>
+                  </div>
+                  <div class="info-item">
+                    <span>Op rond</span>
+                    <strong>${fmtDate(calc.endDate)}</strong>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <div class="actions">
+              ${med.asNeeded ? '' : `
+                <button class="btn-soft btn-small" onclick="adjustBoxes('${med.id}', 1)">+1 doos</button>
+                <button class="btn-light btn-small" onclick="adjustBoxes('${med.id}', -1)">−1 doos</button>
+              `}
+              <button class="btn-light btn-small" onclick="editMed('${med.id}')">Aanpassen</button>
+              <button class="btn-light btn-small" title="Print / PDF dit medicijn" onclick="printSingleMed('${med.id}')">🖨️</button>
+              <button class="btn-light btn-small" title="Word-document van dit medicijn" onclick="exportSingleWord('${med.id}')">📄</button>
+              <button class="btn-light btn-small" onclick="archiveMed('${med.id}')">Archief</button>
+              <button class="btn-trash" title="Definitief verwijderen" aria-label="Verwijder ${escapeHtml(med.name)}" onclick="deleteMed('${med.id}')">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustBoxes(id, delta) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      m.boxes = Math.max(0, (Number(m.boxes) || 0) + delta);
+      persistState(delta > 0 ? '+1 doos opgeslagen' : '−1 doos opgeslagen');
+      renderDashboard();
+    }
+
+    function openAddForm() {
+      document.getElementById('form-title').textContent = 'Medicijn toevoegen';
+      document.getElementById('f-id').value = '';
+      document.getElementById('f-name').value = '';
+      document.getElementById('f-unit').value = 'compr';
+      document.getElementById('f-daily').value = '1';
+      document.getElementById('f-asneeded').checked = false;
+      document.getElementById('f-perbox').value = '100';
+      document.getElementById('f-boxes').value = '1';
+      document.getElementById('f-loose').value = '0';
+      document.getElementById('f-note').value = '';
+      toggleAsNeeded();
+      switchView('form');
+    }
+
+    function editMed(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('form-title').textContent = 'Medicijn aanpassen';
+      document.getElementById('f-id').value = m.id;
+      document.getElementById('f-name').value = m.name;
+      document.getElementById('f-unit').value = m.unit || 'compr';
+      document.getElementById('f-daily').value = m.dailyDose;
+      document.getElementById('f-asneeded').checked = !!m.asNeeded;
+      document.getElementById('f-perbox').value = m.perBox;
+      document.getElementById('f-boxes').value = m.boxes;
+      document.getElementById('f-loose').value = m.loose || 0;
+      document.getElementById('f-note').value = m.note || '';
+      toggleAsNeeded();
+      switchView('form');
+    }
+
+    function toggleAsNeeded() {
+      const isAsNeeded = document.getElementById('f-asneeded').checked;
+      document.getElementById('stock-fields').classList.toggle('hidden', isAsNeeded);
+    }
+
+    function saveMed() {
+      const id = document.getElementById('f-id').value;
+      const name = document.getElementById('f-name').value.trim();
+      if (!name) {
+        alert('Vul eerst de naam van het medicijn in.');
+        return;
+      }
+      const asNeeded = document.getElementById('f-asneeded').checked;
+      const obj = {
+        id: id || ('m_' + Date.now()),
+        name,
+        unit: document.getElementById('f-unit').value,
+        dailyDose: asNeeded ? 0 : (parseFloat(document.getElementById('f-daily').value) || 0),
+        perBox: asNeeded ? 0 : (parseInt(document.getElementById('f-perbox').value, 10) || 0),
+        boxes: asNeeded ? 0 : (parseInt(document.getElementById('f-boxes').value, 10) || 0),
+        loose: asNeeded ? 0 : (parseInt(document.getElementById('f-loose').value, 10) || 0),
+        asNeeded,
+        archived: false,
+        note: document.getElementById('f-note').value.trim()
+      };
+
+      if (id) {
+        const idx = state.meds.findIndex(x => x.id === id);
+        if (idx >= 0) {
+          obj.archived = state.meds[idx].archived;
+          state.meds[idx] = obj;
+        }
+      } else {
+        state.meds.push(obj);
+      }
+
+      persistState('Medicijn opgeslagen');
+      switchView('dashboard');
+    }
+
+    function archiveMed(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      if (!confirm(`"${m.name}" verplaatsen naar het archief? Je kunt het later altijd weer terugzetten.`)) return;
+      m.archived = true;
+      persistState('Gearchiveerd');
+      renderDashboard();
+    }
+
+    function deleteMed(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      if (!confirm(`Weet je zeker dat je "${m.name}" definitief wilt verwijderen?`)) return;
+      state.meds = state.meds.filter(x => x.id !== id);
+      persistState('Verwijderd');
+      renderDashboard();
+      if (!document.getElementById('view-settings').classList.contains('hidden')) {
+        renderSettings();
+      }
+    }
+
+    function restoreMed(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      m.archived = false;
+      persistState('Teruggezet');
+      renderSettings();
+    }
+
+    function changeYear(delta) {
+      calYear += delta;
+      renderCalendar();
+    }
+
+    function selectYear(y) {
+      calYear = y;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      document.getElementById('cal-year-label').textContent = calYear;
+      const baseYear = new Date().getFullYear();
+
+      const years = [baseYear, baseYear + 1, baseYear + 2, baseYear + 3, baseYear + 4];
+      if (!years.includes(calYear)) years.push(calYear);
+      years.sort((a, b) => a - b);
+
+      document.getElementById('year-tabs').innerHTML = years.map(y => `
+        <button class="year-tab ${y === calYear ? 'active' : ''}" onclick="selectYear(${y})">${y}</button>
+      `).join('');
+
+      const monthNames = [
+        'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
+        'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
+      ];
+      const byMonth = Array.from({ length: 12 }, () => []);
+
+      sortAlpha(state.meds.filter(m => !m.archived && !m.asNeeded)).forEach(m => {
+        const c = calcMed(m);
+        if (c.orderDate && c.orderDate.getFullYear() === calYear) {
+          byMonth[c.orderDate.getMonth()].push({ date: c.orderDate, type: 'order', name: m.name });
+        }
+        if (c.endDate && c.endDate.getFullYear() === calYear) {
+          byMonth[c.endDate.getMonth()].push({ date: c.endDate, type: 'end', name: m.name });
+        }
+      });
+
+      const showEmpty = document.getElementById('cal-show-empty').checked;
+      const container = document.getElementById('calendar-list');
+      let anyShown = false;
+      let html = '';
+
+      for (let m = 0; m < 12; m++) {
+        const items = byMonth[m].sort((a, b) => a.date - b.date || a.name.localeCompare(b.name, 'nl'));
+        if (items.length === 0 && !showEmpty) continue;
+        anyShown = true;
+
+        html += `<div class="month-card">
+          <div class="month-title">
+            <span>${monthNames[m]} ${calYear}</span>
+            <span class="month-count ${items.length === 0 ? 'none' : ''}">
+              ${items.length === 0 ? 'Geen meldingen' : `${items.length} ${items.length === 1 ? 'datum' : 'datums'}`}
+            </span>
+          </div>
+          ${items.length === 0
+            ? `<div style="color:var(--muted); font-size:0.84rem;">Geen bestel- of einddatum in deze maand.</div>`
+            : items.map(it => `
+              <div class="cal-event">
+                <div>
+                  <strong>${fmtDate(it.date)}</strong> · ${escapeHtml(it.name)}
+                </div>
+                <span class="badge ${it.type === 'order' ? 'warn' : 'danger'}">
+                  ${it.type === 'order' ? 'Bestellen' : 'Voorraad op'}
+                </span>
+              </div>
+            `).join('')
+          }
+        </div>`;
+      }
+
+      container.innerHTML = anyShown
+        ? html
+        : `<div class="card empty" style="grid-column:1/-1;">Geen geplande bestel- of einddatums in ${calYear}.</div>`;
+    }
+
+    function renderSettings() {
+      document.getElementById('s-reserve').value = state.reserveDays;
+      const archived = sortAlpha(state.meds.filter(m => m.archived));
+      const box = document.getElementById('archive-list');
+      if (archived.length === 0) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:0.88rem;">Geen gearchiveerde medicijnen.</div>`;
+        return;
+      }
+      box.innerHTML = archived.map(m => `
+        <div class="cal-event">
+          <span><strong>${escapeHtml(m.name)}</strong></span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="btn-soft btn-small" onclick="restoreMed('${m.id}')">Terugzetten</button>
+            <button class="btn-trash" style="margin-left:0;" title="Definitief verwijderen" onclick="deleteMed('${m.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* PRINTEN / PDF / WORD EXPORT */
+    function printCurrentPage() {
+      document.body.classList.remove('print-single');
+      window.print();
+    }
+
+    function printSingleMed(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      const c = calcMed(m);
+      const area = document.getElementById('single-print-area');
+      area.innerHTML = `
+        <div style="font-family:Arial,sans-serif; color:#162422;">
+          <h1 style="color:#0f766e; margin:0 0 4px;">Medicatie Kompas — Medicijnfiche</h1>
+          <p style="margin:0 0 16px; color:#5c6f6b; font-size:13px;">Afdrukdatum: ${fmtDate(startOfToday())} · Bestelreserve: ${state.reserveDays} dagen</p>
+          <div style="border:1px solid #cbd5e1; border-radius:12px; padding:18px;">
+            <h2 style="margin:0 0 6px; font-size:20px;">${escapeHtml(m.name)}</h2>
+            <p style="margin:0 0 14px; font-size:14px;"><strong>Status:</strong> ${c.statusText}</p>
+            <table style="width:100%; border-collapse:collapse; font-size:14px;">
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Dagelijkse inname</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Aantal per doos</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : m.perBox}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad in huis</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Nog voor</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${c.daysLeft === null ? '—' : `${c.daysLeft} dagen`}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Bestellen tegen</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.orderDate)}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad op rond</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.endDate)}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Opmerking</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.note ? escapeHtml(m.note) : '—'}</td></tr>
+            </table>
+          </div>
+        </div>
+      `;
+      document.body.classList.add('print-single');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-single'); }, 300);
+    }
+
+    function downloadWordDoc(filename, bodyHtml) {
+      const html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="utf-8"><title>Medicatie Kompas</title></head>
+        <body style="font-family:Calibri,Arial,sans-serif; color:#162422;">
+          ${bodyHtml}
+        </body></html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSingleWord(id) {
+      const m = state.meds.find(x => x.id === id);
+      if (!m) return;
+      const c = calcMed(m);
+      const safeName = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const body = `
+        <h1 style="color:#0f766e;">Medicatie Kompas — ${escapeHtml(m.name)}</h1>
+        <p style="color:#5c6f6b;">Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen</p>
+        <table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse; width:100%; border-color:#cbd5e1;">
+          <tr><th align="left" style="background:#e6f4f1;">Status</th><td>${c.statusText}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Dagelijkse inname</th><td>${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Aantal per doos</th><td>${m.asNeeded ? '—' : m.perBox}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Voorraad in huis</th><td>${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Nog voor</th><td>${c.daysLeft === null ? '—' : `${c.daysLeft} dagen`}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Bestellen tegen</th><td>${fmtDate(c.orderDate)}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Voorraad op rond</th><td>${fmtDate(c.endDate)}</td></tr>
+          <tr><th align="left" style="background:#e6f4f1;">Opmerking</th><td>${m.note ? escapeHtml(m.note) : '—'}</td></tr>
+        </table>
+      `;
+      downloadWordDoc(`medicijn-${safeName || 'fiche'}.doc`, body);
+    }
+
+    function exportOverviewWord() {
+      const active = sortAlpha(state.meds.filter(m => !m.archived));
+      const rows = active.map(m => {
+        const c = calcMed(m);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(m.name)}</strong>${m.note ? `<br/><span style="color:#5c6f6b;font-size:11px;">${escapeHtml(m.note)}</span>` : ''}</td>
+            <td>${m.asNeeded ? 'Indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)}`}</td>
+            <td>${m.asNeeded ? '—' : m.perBox}</td>
+            <td>${m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''} (${c.total})`}</td>
+            <td>${c.daysLeft === null ? '—' : `${c.daysLeft} d`}</td>
+            <td>${fmtDate(c.orderDate)}</td>
+            <td>${fmtDate(c.endDate)}</td>
+            <td>${c.statusText}</td>
+          </tr>
+        `;
+      }).join('');
+      const body = `
+        <h1 style="color:#0f766e;">Medicatie Kompas — Medicatielijst (A–Z)</h1>
+        <p style="color:#5c6f6b;">Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen | Aantal actieve medicijnen: ${active.length}</p>
+        <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; border-color:#cbd5e1; font-size:12px;">
+          <tr style="background:#0f766e; color:#ffffff;">
+            <th align="left">Geneesmiddel</th>
+            <th align="left">Per dag</th>
+            <th align="left">Per doos</th>
+            <th align="left">Voorraad</th>
+            <th align="left">Dagen</th>
+            <th align="left">Bestellen</th>
+            <th align="left">Op rond</th>
+            <th align="left">Status</th>
+          </tr>
+          ${rows || '<tr><td colspan="8">Geen medicijnen in de lijst.</td></tr>'}
+        </table>
+      `;
+      downloadWordDoc(`medicatie-kompas-overzicht-${fmtDate(startOfToday())}.doc`, body);
+    }
+
+    function exportCalendarWord() {
+      const monthNames = [
+        'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
+        'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
+      ];
+      const byMonth = Array.from({ length: 12 }, () => []);
+      sortAlpha(state.meds.filter(m => !m.archived && !m.asNeeded)).forEach(m => {
+        const c = calcMed(m);
+        if (c.orderDate && c.orderDate.getFullYear() === calYear) {
+          byMonth[c.orderDate.getMonth()].push({ date: c.orderDate, type: 'Bestellen', name: m.name });
+        }
+        if (c.endDate && c.endDate.getFullYear() === calYear) {
+          byMonth[c.endDate.getMonth()].push({ date: c.endDate, type: 'Voorraad op', name: m.name });
+        }
+      });
+
+      let sections = '';
+      for (let m = 0; m < 12; m++) {
+        const items = byMonth[m].sort((a, b) => a.date - b.date || a.name.localeCompare(b.name, 'nl'));
+        sections += `<h3 style="color:#0f766e; margin-bottom:4px;">${monthNames[m]} ${calYear}</h3>`;
+        if (items.length === 0) {
+          sections += `<p style="margin-top:0; color:#5c6f6b; font-size:12px;">Geen bestel- of einddatum in deze maand.</p>`;
+        } else {
+          sections += `<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; border-color:#cbd5e1; font-size:12px; margin-bottom:10px;">
+            <tr style="background:#e6f4f1;"><th align="left">Datum</th><th align="left">Medicijn</th><th align="left">Actie</th></tr>
+            ${items.map(it => `<tr><td>${fmtDate(it.date)}</td><td>${escapeHtml(it.name)}</td><td>${it.type}</td></tr>`).join('')}
+          </table>`;
+        }
+      }
+
+      const body = `
+        <h1 style="color:#0f766e;">Medicatie Kompas — Kalender ${calYear}</h1>
+        <p style="color:#5c6f6b;">Aangemaakt op: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen</p>
+        ${sections}
+      `;
+      downloadWordDoc(`medicatie-kompas-kalender-${calYear}.doc`, body);
+    }
+
+    function saveReserve() {
+      const val = parseInt(document.getElementById('s-reserve').value, 10);
+      if (!val || val < 1 || val > 90) {
+        alert('Kies een getal tussen 1 en 90 dagen.');
+        return;
+      }
+      state.reserveDays = val;
+      persistState('Reserve opgeslagen');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = fmtDate(startOfToday());
+      a.href = url;
+      a.download = `medicatie-kompas-backup-${stamp}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.meds)) throw new Error();
+          state = {
+            reserveDays: Number(parsed.reserveDays) || 14,
+            meds: parsed.meds
+          };
+          persistState('Back-up hersteld');
+          renderSettings();
+          alert('Back-up succesvol teruggezet!');
+        } catch (e) {
+          alert('Dit bestand is geen geldige Medicatie Kompas back-up.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetToDefaults() {
+      if (!confirm('Alle medicijnen wissen en een lege lijst herstellen?')) return;
+      state = {
+        reserveDays: 14,
+        meds: JSON.parse(JSON.stringify(DEFAULT_MEDS))
+      };
+      persistState('Lijst leeggemaakt');
+      renderSettings();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    renderDashboard();
+  </script>
+</body>
+</html>
