@@ -9,8 +9,6 @@
   <meta name="apple-mobile-web-app-title" content="Medicatie Kompas" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <link rel="manifest" href="manifest.json" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <title>Medicatie Kompas</title>
   <style>
     :root {
@@ -31,9 +29,11 @@
       --radius: 16px;
       --shadow: 0 2px 10px rgba(15, 35, 32, 0.06);
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -42,7 +42,6 @@
       padding-bottom: 36px;
       line-height: 1.45;
     }
-
     header {
       background: var(--primary);
       color: #fff;
@@ -52,12 +51,10 @@
       z-index: 30;
       box-shadow: 0 2px 10px rgba(0,0,0,0.14);
     }
-
     .header-inner {
       max-width: 1120px;
       margin: 0 auto;
     }
-
     .header-row {
       display: flex;
       align-items: center;
@@ -65,20 +62,32 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-
     header h1 {
       margin: 0;
       font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
-
     header p {
       margin: 2px 0 0;
       font-size: 0.86rem;
       opacity: 0.92;
     }
-
+    .btn-word-done {
+      background: var(--ok-bg) !important;
+      color: var(--ok) !important;
+      border: 1px solid #86efac !important;
+    }
+    .export-feedback {
+      font-size: 0.82rem;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
     .save-pill {
       background: rgba(255,255,255,0.18);
       border: 1px solid rgba(255,255,255,0.32);
@@ -89,18 +98,15 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-
-    /* NAVIGATIEBALK BOVENAAN */
     .top-nav {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
       margin-top: 12px;
       background: rgba(11, 86, 80, 0.55);
       padding: 6px;
       border-radius: 14px;
     }
-
     .nav-btn {
       background: transparent;
       color: rgba(255,255,255,0.88);
@@ -116,19 +122,15 @@
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
-
     .nav-btn:hover {
       background: rgba(255,255,255,0.14);
       color: #fff;
     }
-
     .nav-btn.active {
       background: #ffffff;
       color: var(--primary-dark);
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
-
-    /* EXPORT / PRINTBALK OP ELK BLAD */
     .export-bar {
       display: flex;
       flex-wrap: wrap;
@@ -141,32 +143,27 @@
       padding: 9px 12px;
       margin-bottom: 14px;
     }
-
     .export-bar span {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--primary-dark);
     }
-
     .export-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     main {
       max-width: 1120px;
       margin: 0 auto;
       padding: 18px 16px;
     }
-
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
-
     button.stat-card {
       width: 100%;
       background: var(--surface);
@@ -181,44 +178,36 @@
       justify-content: center;
       transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
-
     button.stat-card:hover {
       border-color: var(--primary);
       background: #f9fcfa;
     }
-
     button.stat-card.active-filter[data-filter="all"] {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
-
     button.stat-card.active-filter[data-filter="warn"] {
       border-color: var(--warn);
       background: #fffbeb;
     }
-
     button.stat-card.active-filter[data-filter="danger"] {
       border-color: var(--danger);
       background: #fef2f2;
     }
-
     .stat-num {
       font-size: 1.7rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.1;
     }
-
     .stat-num.warn { color: var(--warn); }
     .stat-num.danger { color: var(--danger); }
-
     .stat-label {
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 4px;
       font-weight: 600;
     }
-
     .filter-banner {
       display: flex;
       align-items: center;
@@ -232,7 +221,6 @@
       margin-bottom: 14px;
       font-size: 0.9rem;
     }
-
     .section-title {
       font-size: 1.08rem;
       font-weight: 700;
@@ -243,13 +231,11 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
     .med-grid-cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -260,33 +246,28 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-
     .med-grid-cards .card {
       margin-bottom: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .med-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
     }
-
     .med-name {
       font-size: 1.08rem;
       font-weight: 700;
       margin: 0;
     }
-
     .med-sub {
       font-size: 0.86rem;
       color: var(--muted);
       margin-top: 3px;
     }
-
     .med-alt-box {
       margin-top: 10px;
       background: #eff8f5;
@@ -295,7 +276,6 @@
       padding: 10px 12px;
       color: #0f5132;
     }
-
     .med-alt-title {
       font-size: 0.78rem;
       font-weight: 700;
@@ -304,32 +284,27 @@
       color: #0b5650;
       margin-bottom: 4px;
     }
-
     .med-alt-name {
       font-size: 0.96rem;
       font-weight: 700;
       color: #162422;
       margin-bottom: 6px;
     }
-
     .med-alt-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       font-size: 0.82rem;
     }
-
     .med-alt-item span {
       display: block;
       font-size: 0.72rem;
       color: #3d6359;
     }
-
     .med-alt-item strong {
       font-size: 0.88rem;
       color: #162422;
     }
-
     .sub-form-box {
       background: #f4f9f7;
       border: 1px solid #c3dfd6;
@@ -337,14 +312,17 @@
       padding: 14px;
       margin: 14px 0;
     }
-
     .sub-form-box-title {
       font-size: 0.96rem;
       font-weight: 700;
       color: var(--primary-dark);
+      margin: 0 0 4px;
+    }
+    .sub-form-box-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
       margin: 0 0 10px;
     }
-
     .med-time {
       font-size: 0.84rem;
       color: #1e3a5f;
@@ -355,7 +333,6 @@
       margin-top: 6px;
       display: inline-block;
     }
-
     .med-indication {
       font-size: 0.84rem;
       color: #4a3f12;
@@ -366,13 +343,11 @@
       margin-top: 6px;
       display: block;
     }
-
     .indication-hint {
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 4px;
     }
-
     .med-interactions {
       font-size: 0.84rem;
       color: #7c2d12;
@@ -383,7 +358,6 @@
       margin-top: 6px;
       display: block;
     }
-
     .med-bcfi-link {
       display: inline-block;
       margin-top: 6px;
@@ -392,7 +366,6 @@
       color: var(--primary-dark);
       text-decoration: underline;
     }
-
     .badge {
       font-size: 0.76rem;
       font-weight: 700;
@@ -400,12 +373,10 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-
     .badge.ok { background: var(--ok-bg); color: var(--ok); }
     .badge.warn { background: var(--warn-bg); color: var(--warn); }
     .badge.danger { background: var(--danger-bg); color: var(--danger); }
     .badge.neutral { background: #e8eeec; color: #3d524e; }
-
     .med-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -416,18 +387,15 @@
       border-radius: 12px;
       padding: 10px 12px;
     }
-
     .info-item span {
       display: block;
       font-size: 0.76rem;
       color: var(--muted);
     }
-
     .info-item strong {
       font-size: 0.96rem;
       color: var(--text);
     }
-
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -435,7 +403,6 @@
       align-items: center;
       margin-top: 6px;
     }
-
     button {
       font-family: inherit;
       cursor: pointer;
@@ -446,35 +413,28 @@
       padding: 9px 12px;
       transition: transform 0.05s ease, background 0.15s ease;
     }
-
     button:active { transform: scale(0.98); }
-
     .btn-primary {
       background: var(--primary);
       color: #fff;
     }
     .btn-primary:hover { background: var(--primary-dark); }
-
     .btn-soft {
       background: var(--primary-soft);
       color: var(--primary-dark);
     }
-
     .btn-light {
       background: #eef3f2;
       color: var(--text);
     }
-
     .btn-danger {
       background: var(--danger-bg);
       color: var(--danger);
     }
-
     .btn-small {
       padding: 7px 10px;
       font-size: 0.83rem;
     }
-
     .btn-trash {
       background: var(--danger-bg);
       color: var(--danger);
@@ -486,7 +446,6 @@
       align-items: center;
       gap: 4px;
     }
-
     .fab-note {
       font-size: 0.88rem;
       color: var(--muted);
@@ -496,11 +455,9 @@
       padding: 12px 14px;
       margin-bottom: 14px;
     }
-
     .form-group {
       margin-bottom: 12px;
     }
-
     label {
       display: block;
       font-size: 0.86rem;
@@ -508,7 +465,6 @@
       margin-bottom: 5px;
       color: var(--text);
     }
-
     input, select, textarea {
       width: 100%;
       font-family: inherit;
@@ -519,19 +475,16 @@
       background: #fff;
       color: var(--text);
     }
-
     input[type="checkbox"] {
       width: auto;
       transform: scale(1.2);
       margin-right: 8px;
     }
-
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-
     .checkbox-row {
       display: flex;
       align-items: center;
@@ -539,8 +492,6 @@
       font-weight: 600;
       font-size: 0.94rem;
     }
-
-    /* KALENDER STIJLEN */
     .cal-controls {
       display: flex;
       align-items: center;
@@ -548,13 +499,11 @@
       gap: 10px;
       margin-bottom: 10px;
     }
-
     .cal-year {
       font-size: 1.3rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
-
     .year-tabs {
       display: flex;
       gap: 8px;
@@ -563,7 +512,6 @@
       margin-bottom: 12px;
       flex-wrap: wrap;
     }
-
     .year-tab {
       background: #eef3f2;
       color: var(--text);
@@ -573,18 +521,15 @@
       font-weight: 700;
       white-space: nowrap;
     }
-
     .year-tab.active {
       background: var(--primary);
       color: #fff;
     }
-
     .calendar-months-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
-
     .month-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -594,7 +539,6 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-
     .month-title {
       font-weight: 700;
       font-size: 0.98rem;
@@ -607,7 +551,6 @@
       align-items: center;
       gap: 6px;
     }
-
     .month-count {
       font-size: 0.74rem;
       font-weight: 700;
@@ -617,12 +560,10 @@
       color: var(--primary-dark);
       white-space: nowrap;
     }
-
     .month-count.none {
       background: #f1f5f4;
       color: var(--muted);
     }
-
     .cal-event {
       display: flex;
       justify-content: space-between;
@@ -632,9 +573,7 @@
       border-bottom: 1px dashed #e6eeec;
       font-size: 0.87rem;
     }
-
     .cal-event:last-child { border-bottom: none; }
-
     .cal-legend {
       display: flex;
       flex-wrap: wrap;
@@ -645,21 +584,66 @@
       align-items: center;
       justify-content: space-between;
     }
-
     .empty {
       text-align: center;
       color: var(--muted);
       padding: 24px 12px;
       font-size: 0.94rem;
     }
-
     .hidden { display: none !important; }
-
-    /* ALGEMENE PRINT-STIJLEN (PDF / PRINTER) */
-    #single-print-area {
-      display: none;
+    #hospital-print-area { display: none; }
+    .hospital-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
+    .hospital-kpi {
+      background: #f8fbfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .hospital-kpi span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .hospital-kpi strong {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+    .excel-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    table.excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 760px;
+    }
+    table.excel-table th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 10px 11px;
+      font-weight: 700;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      white-space: nowrap;
+    }
+    table.excel-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid #e6eeec;
+      vertical-align: top;
+    }
+    table.excel-table tbody tr:nth-child(even) {
+      background: #f8fbfa;
+    }
+    #single-print-area { display: none; }
     @media print {
       body {
         background: #fff !important;
@@ -704,26 +688,139 @@
         display: block !important;
         padding: 16px;
       }
+      body.print-hospital header,
+      body.print-hospital main {
+        display: none !important;
+      }
+      body.print-hospital #hospital-print-area {
+        display: block !important;
+        padding: 12px;
+      }
     }
-
-    /* MOBIELE AANPASSINGEN */
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
+      .top-nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
       .med-grid-cards,
       .calendar-months-grid {
         grid-template-columns: 1fr;
       }
     }
-
     @media (max-width: 560px) {
+      body {
+        padding-bottom: 24px;
+      }
+      header {
+        padding: 12px 12px 10px;
+      }
+      header h1 {
+        font-size: 1.15rem;
+      }
+      header p {
+        font-size: 0.8rem;
+      }
+      .save-pill {
+        font-size: 0.72rem;
+        padding: 4px 10px;
+      }
+      main {
+        padding: 12px 10px;
+      }
       .top-nav {
         grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-top: 10px;
+        padding: 5px;
       }
       .nav-btn {
-        font-size: 0.85rem;
-        padding: 9px 6px;
+        font-size: 0.82rem;
+        padding: 8px 6px;
+        gap: 5px;
+      }
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      button.stat-card {
+        padding: 10px 6px;
+      }
+      .stat-num {
+        font-size: 1.35rem;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        line-height: 1.2;
+      }
+      .card {
+        padding: 13px;
+        border-radius: 14px;
+      }
+      .export-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .export-btns {
+        width: 100%;
+      }
+      .export-btns button {
+        flex: 1 1 auto;
+        justify-content: center;
       }
       .form-row {
         grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .med-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 9px 10px;
+      }
+      .med-alt-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hospital-summary {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .hospital-patient-row {
+        min-width: 0 !important;
+        width: 100%;
+      }
+      .intake-row {
+        grid-template-columns: 1fr auto !important;
+      }
+      .intake-row .intake-moment-select {
+        grid-column: 1 / -1;
+      }
+      .cal-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .cal-year {
+        font-size: 1.15rem;
+        width: 100%;
+        text-align: center;
+        order: -1;
+      }
+      .cal-event {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .actions {
+        gap: 6px;
+      }
+      .actions button {
+        font-size: 0.8rem;
+        padding: 7px 9px;
+      }
+      .btn-trash {
+        margin-left: 0;
+      }
+      input, select, textarea {
+        font-size: 16px;
       }
     }
   </style>
@@ -738,11 +835,14 @@
         </div>
         <div class="save-pill" id="save-status">Opgeslagen op dit toestel</div>
       </div>
-
       <nav class="top-nav" aria-label="Hoofdnavigatie">
         <button class="nav-btn active" id="nav-dashboard" onclick="switchView('dashboard')">
           <span>💊</span>
           <span>Overzicht</span>
+        </button>
+        <button class="nav-btn" id="nav-hospital" onclick="switchView('hospital')">
+          <span>🏥</span>
+          <span>Ziekenhuis</span>
         </button>
         <button class="nav-btn" id="nav-form" onclick="openAddForm()">
           <span>➕</span>
@@ -752,6 +852,10 @@
           <span>📅</span>
           <span>Kalender</span>
         </button>
+        <button class="nav-btn" id="nav-archive" onclick="switchView('archive')">
+          <span>🗄️</span>
+          <span>Archief</span>
+        </button>
         <button class="nav-btn" id="nav-settings" onclick="switchView('settings')">
           <span>⚙️</span>
           <span>Instellingen</span>
@@ -759,18 +863,17 @@
       </nav>
     </div>
   </header>
-
   <main>
     <!-- OVERZICHT -->
     <section id="view-dashboard">
-      <div class="export-bar">
+      <div class="export-bar" id="export-bar-dashboard">
         <span>Overzicht afdrukken of opslaan (alfabetisch)</span>
         <div class="export-btns">
           <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
-          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+          <button class="btn-soft btn-small" data-word-export="overview" onclick="exportOverviewWord(this)">📄 Word (.docx)</button>
         </div>
       </div>
-
+      <div id="word-feedback-dashboard" class="export-feedback hidden" role="status" aria-live="polite"></div>
       <div class="stats" role="group" aria-label="Statusfilters">
         <button type="button" class="stat-card" data-filter="all" aria-pressed="false" onclick="toggleDashboardFilter('all')">
           <div class="stat-num" id="stat-active">0</div>
@@ -785,14 +888,11 @@
           <div class="stat-label">Dringend</div>
         </button>
       </div>
-
       <div id="filter-banner" class="filter-banner hidden">
         <span id="filter-banner-text"></span>
         <button type="button" class="btn-light btn-small" onclick="clearDashboardFilter()">Filter wissen</button>
       </div>
-
       <div id="urgent-box"></div>
-
       <div class="section-title">
         <span>Mijn medicijnen (alfabetisch A–Z)</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -805,23 +905,21 @@
 
     <!-- TOEVOEGEN / BEWERKEN -->
     <section id="view-form" class="hidden">
-      <div class="export-bar" style="max-width:720px; margin:0 auto 14px;">
+      <div class="export-bar" id="export-bar-form" style="max-width:720px; margin:0 auto 14px;">
         <span>Formulier afdrukken of opslaan</span>
         <div class="export-btns">
           <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
-          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+          <button class="btn-soft btn-small" data-word-export="overview" onclick="exportOverviewWord(this)">📄 Word (.docx)</button>
         </div>
       </div>
-
+      <div id="word-feedback-form" class="export-feedback hidden" style="max-width:720px; margin:-8px auto 14px;" role="status" aria-live="polite"></div>
       <div class="card" style="max-width:720px; margin:0 auto;">
         <h2 id="form-title" style="margin:0 0 14px; font-size:1.2rem;">Medicijn toevoegen</h2>
         <input type="hidden" id="f-id" />
-
         <div class="form-group">
           <label for="f-name">Naam en sterkte</label>
-          <input id="f-name" type="text" placeholder="bv. Paracetamol 500 mg" oninput="autoSuggestIndication()" />
+          <input id="f-name" type="text" placeholder="bv. ASAFLOW 80 mg" oninput="autoSuggestIndication()" />
         </div>
-
         <div class="form-group">
           <label for="f-indication" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span>Waarvoor voorgeschreven (optioneel)</span>
@@ -830,101 +928,103 @@
           <input id="f-indication" type="text" placeholder="bv. hoge bloeddruk, maagzuurremmer, bloedplaatjesremmer" />
           <div class="indication-hint" id="indication-hint">Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.</div>
         </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="f-intake-moment">Tijdstip van inname (optioneel)</label>
-            <select id="f-intake-moment">
-              <option value="">— Niet ingesteld —</option>
-              <option value="Voor het ontbijt">Voor het ontbijt</option>
-              <option value="Bij het ontbijt">Bij het ontbijt</option>
-              <option value="Na het ontbijt">Na het ontbijt</option>
-              <option value="Voor het middageten">Voor het middageten</option>
-              <option value="Bij het middageten">Bij het middageten</option>
-              <option value="Na het middageten">Na het middageten</option>
-              <option value="In de loop van de dag (bepaald uur)">In de loop van de dag (bepaald uur)</option>
-              <option value="Voor het avondeten">Voor het avondeten</option>
-              <option value="Bij het avondeten">Bij het avondeten</option>
-              <option value="Na het avondeten">Na het avondeten</option>
-              <option value="Voor het slapen gaan">Voor het slapen gaan</option>
-              <option value="Op een vast uur">Op een vast uur</option>
-            </select>
+        <div class="form-group">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <label style="margin:0;">Tijdstippen van inname (optioneel)</label>
+            <button type="button" class="btn-soft btn-small" style="padding:5px 10px; font-size:0.8rem;" onclick="addIntakeRow()">+ Tijdstip toevoegen</button>
           </div>
-          <div class="form-group">
-            <label for="f-intake-time" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span>Uur van inname (optioneel)</span>
-              <button type="button" class="btn-light btn-small" style="padding:4px 9px; font-size:0.78rem;" onclick="clearIntakeTime()">✕ Wissen</button>
-            </label>
-            <input id="f-intake-time" type="time" />
-          </div>
+          <div id="intake-schedule-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+          <div class="indication-hint">Meerdere momenten mogelijk (bv. morgend, middag, avond, bij pijn of eigen tekst + eventueel een uur).</div>
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label for="f-unit">Eenheid / innamevorm</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('ml')">ml</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('koffielepel')">koffielepel</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('soeplepel')">soeplepel</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('pufje')">pufje</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('zakje')">zakje</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="setUnitQuick('compr')">compr</button>
+            </div>
             <select id="f-unit" onchange="toggleCustomUnit()">
               <option value="compr">compr (tablet)</option>
-              <option value="carpule">carpule</option>
+              <option value="ml">ml (vloeistof / drankje)</option>
+              <option value="koffielepel">koffielepel (ca. 5 ml / siroop)</option>
+              <option value="soeplepel">soeplepel (ca. 15 ml / siroop)</option>
+              <option value="pufje">pufje (inhalator)</option>
+              <option value="zakje">zakje (poeder / granulaat)</option>
               <option value="capsule">capsule</option>
+              <option value="carpule">carpule</option>
               <option value="druppel">druppel</option>
-              <option value="ml">ml (vloeistof)</option>
-              <option value="zakje">zakje</option>
               <option value="ampul">ampul</option>
               <option value="pleister">pleister</option>
-              <option value="pufje">pufje</option>
               <option value="stuk">stuk</option>
               <option value="custom">Andere (zelf invullen)…</option>
             </select>
           </div>
           <div class="form-group">
             <label for="f-daily">Aantal per dag</label>
-            <input id="f-daily" type="number" step="0.25" min="0" value="1" />
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="applyDailyMlPreset(5)">5 ml</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="applyDailyMlPreset(10)">10 ml</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="applyDailyMlPreset(15)">15 ml</button>
+              <button type="button" class="btn-light btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="applyDailyMlPreset(20)">20 ml</button>
+              <button type="button" class="btn-soft btn-small" style="padding:3px 8px; font-size:0.76rem;" onclick="applyDailyMlCustom()">Andere (ml)…</button>
+            </div>
+            <input id="f-daily" type="number" step="0.25" min="0" value="1" oninput="updateFormStockPreview()" />
+            <div class="indication-hint" id="daily-unit-hint">Voor koffielepel, soeplepel, zakje of pufje vul je gewoon het aantal in (1, 2, 3…). Tip: 1 koffielepel ≈ 5 ml · 1 soeplepel ≈ 15 ml.</div>
           </div>
         </div>
-
         <div class="form-group hidden" id="custom-unit-group">
           <label for="f-unit-custom">Eigen eenheid / innamevorm</label>
-          <input id="f-unit-custom" type="text" placeholder="bv. spuit, zetpil, lepel" />
+          <input id="f-unit-custom" type="text" placeholder="bv. spuit, zetpil, lepel" oninput="updateFormStockPreview()" />
         </div>
-
         <div class="checkbox-row">
           <input id="f-asneeded" type="checkbox" onchange="toggleAsNeeded()" />
           <label for="f-asneeded" style="margin:0; cursor:pointer;">Alleen indien nodig (geen vaste voorraadwaarschuwing)</label>
         </div>
-
         <div id="stock-fields">
           <div class="form-row">
             <div class="form-group">
-              <label for="f-perbox">Aantal per doos / flesje</label>
-              <input id="f-perbox" type="number" min="0" value="100" />
+              <label for="f-perbox" id="label-f-perbox">Aantal per doos / flesje</label>
+              <input id="f-perbox" type="number" min="0" value="100" placeholder="bv. 100" oninput="updateFormStockPreview()" />
+              <div class="indication-hint" id="perbox-unit-hint">Vul in hoeveel stuks, zakjes, pufjes of ml er in één doos of flesje zitten.</div>
             </div>
             <div class="form-group">
-              <label for="f-boxes">Volledige dozen / flesjes</label>
-              <input id="f-boxes" type="number" min="0" value="1" />
+              <label for="f-boxes" id="label-f-boxes">Volledige dozen / flesjes</label>
+              <input id="f-boxes" type="number" min="0" value="1" oninput="updateFormStockPreview()" />
             </div>
           </div>
-
           <div class="form-group">
-            <label for="f-loose">Losse tabletten / stuks / ml (optioneel)</label>
-            <input id="f-loose" type="number" min="0" value="0" />
+            <label for="f-loose" id="label-f-loose">Losse tabletten / stuks / ml (optioneel)</label>
+            <input id="f-loose" type="number" min="0" value="0" oninput="updateFormStockPreview()" />
+          </div>
+          <div style="margin: 10px 0 12px;">
+            <div id="form-stock-preview" class="med-alt-box" style="margin-top:0;">
+              <div class="med-alt-title">Voorlopige berekening</div>
+              <div id="form-stock-preview-body" style="font-size:0.88rem; color:var(--text);">
+                Vul de waarden hierboven in om meteen het totaal te zien.
+              </div>
+            </div>
           </div>
         </div>
-
         <div class="form-group">
           <label for="f-note">Opmerking (optioneel)</label>
           <textarea id="f-note" rows="2" placeholder="bv. met voldoende water innemen"></textarea>
         </div>
-
         <div class="form-group">
           <label for="f-interactions">Mogelijke wisselwerkingen / let op samen met (optioneel)</label>
           <textarea id="f-interactions" rows="2" placeholder="bv. versterkt sufheid met kalmeringsmiddelen; laat nakijken door apotheker"></textarea>
         </div>
-
         <div class="sub-form-box">
-          <div class="sub-form-box-title">🔄 Vervangmedicijn (optioneel)</div>
+          <div class="sub-form-box-title">🔄 Vervangmedicijn / andere dosis of verpakking</div>
+          <div class="sub-form-box-desc">
+            Ook bruikbaar als de apotheek hetzelfde medicijn in een andere sterkte, verpakking of ander aantal per doos meegeeft (optioneel).
+          </div>
           <div class="form-group">
             <label for="f-sub-name">Naam en sterkte</label>
-            <input id="f-sub-name" type="text" placeholder="bv. Alternatief merk 40 mg" />
+            <input id="f-sub-name" type="text" placeholder="bv. Alternatief merk 40 mg of zelfde merk 20 mg" oninput="updateFormStockPreview()" />
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -935,6 +1035,8 @@
                 <option value="capsule">capsule</option>
                 <option value="druppel">druppel</option>
                 <option value="ml">ml (vloeistof)</option>
+                <option value="koffielepel">koffielepel (ca. 5 ml)</option>
+                <option value="soeplepel">soeplepel (ca. 15 ml)</option>
                 <option value="zakje">zakje</option>
                 <option value="ampul">ampul</option>
                 <option value="pleister">pleister</option>
@@ -944,20 +1046,30 @@
               </select>
             </div>
             <div class="form-group">
-              <label for="f-sub-perbox">Aantal per doos</label>
-              <input id="f-sub-perbox" type="number" min="0" value="0" />
+              <label for="f-sub-perbox">Aantal per doos / verpakking</label>
+              <input id="f-sub-perbox" type="number" min="0" value="0" oninput="updateFormStockPreview()" />
             </div>
           </div>
           <div class="form-group hidden" id="sub-custom-unit-group">
             <label for="f-sub-unit-custom">Eigen soort van inname</label>
             <input id="f-sub-unit-custom" type="text" placeholder="bv. spuit, zetpil, lepel" />
           </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="f-sub-boxes">Aantal dozen</label>
-            <input id="f-sub-boxes" type="number" min="0" value="0" />
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="f-sub-boxes">Aantal dozen / verpakkingen</label>
+              <input id="f-sub-boxes" type="number" min="0" value="0" oninput="updateFormStockPreview()" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="f-sub-factor">Rekenen t.o.v. hoofdmedicijn</label>
+              <input id="f-sub-factor" type="number" step="0.25" min="0.01" value="1" oninput="updateFormStockPreview()" />
+              <div class="indication-hint">1 = gelijk aantal stuks · 0.5 = halve sterkte · 2 = dubbele sterkte.</div>
+            </div>
+          </div>
+          <div class="checkbox-row" style="margin-top:8px; padding-bottom:0;">
+            <input id="f-sub-add-stock" type="checkbox" checked onchange="updateFormStockPreview()" />
+            <label for="f-sub-add-stock" style="margin:0; cursor:pointer;">Bijtellen bij de totale hoeveelheid / voorraad</label>
           </div>
         </div>
-
         <div class="actions" style="margin-top:14px;">
           <button class="btn-primary" style="flex:1;" onclick="saveMed()">Opslaan</button>
           <button class="btn-light" onclick="switchView('dashboard')">Annuleren</button>
@@ -965,24 +1077,22 @@
       </div>
     </section>
 
-    <!-- KALENDER (MEERDERE JAREN & ALLE 12 MAANDEN) -->
+    <!-- KALENDER -->
     <section id="view-calendar" class="hidden">
-      <div class="export-bar">
+      <div class="export-bar" id="export-bar-calendar">
         <span>Kalender afdrukken of opslaan</span>
         <div class="export-btns">
           <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
-          <button class="btn-soft btn-small" onclick="exportCalendarWord()">📄 Word (.doc)</button>
+          <button class="btn-soft btn-small" data-word-export="calendar" onclick="exportCalendarWord(this)">📄 Word (.docx)</button>
         </div>
       </div>
-
+      <div id="word-feedback-calendar" class="export-feedback hidden" role="status" aria-live="polite"></div>
       <div class="cal-controls">
         <button class="btn-light btn-small" onclick="changeYear(-1)">‹ Vorig jaar</button>
-        <div class="cal-year" id="cal-year-label">2026</div>
+        <div class="cal-year" id="cal-year-label">2027</div>
         <button class="btn-light btn-small" onclick="changeYear(1)">Volgend jaar ›</button>
       </div>
-
       <div class="year-tabs" id="year-tabs"></div>
-
       <div class="cal-legend">
         <div style="display:flex; gap:6px; align-items:center;">
           <span class="badge warn">Bestellen</span>
@@ -993,20 +1103,92 @@
           Toon ook lege maanden
         </label>
       </div>
-
       <div id="calendar-list" class="calendar-months-grid"></div>
+    </section>
+
+    <!-- ARCHIEF -->
+    <section id="view-archive" class="hidden">
+      <div class="export-bar">
+        <span>Gearchiveerde medicijnen beheren</span>
+        <div class="export-btns">
+          <button class="btn-soft btn-small" onclick="switchView('dashboard')">← Terug naar overzicht</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 12px; font-size:1.15rem;">Archief</h2>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+          Hier vind je alle medicijnen die je hebt gearchiveerd. Je kunt ze op elk moment terugzetten naar de actieve lijst.
+        </p>
+        <div id="archive-page-list"></div>
+      </div>
+    </section>
+
+    <!-- ZIEKENHUISLIJST -->
+    <section id="view-hospital" class="hidden">
+      <div class="export-bar" id="export-bar-hospital">
+        <span>Dokters- / ziekenhuislijst (tijdstip &amp; frequentie per dag)</span>
+        <div class="export-btns">
+          <button class="btn-primary btn-small" onclick="printHospitalList()">🖨️ Print / PDF lijst</button>
+          <button class="btn-soft btn-small" onclick="exportHospitalCsv(this)">📊 Opslaan als Excel (.csv)</button>
+          <button class="btn-soft btn-small" data-word-export="hospital" onclick="exportHospitalWord(this)">📄 Word (.docx)</button>
+        </div>
+      </div>
+      <div id="word-feedback-hospital" class="export-feedback hidden" role="status" aria-live="polite"></div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0 0 4px; font-size:1.2rem;">Overzicht voor ziekenhuis / arts</h2>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              Aangemaakt op <strong id="hosp-date"></strong> · Reserve: <strong id="hosp-reserve"></strong> dagen · Altijd actuele bijsluiter/voorschrift controleren
+            </div>
+          </div>
+          <div class="form-row hospital-patient-row" style="gap:8px; margin:0; min-width:260px;">
+            <input id="hosp-patient" type="text" placeholder="Naam patiënt (optioneel)" oninput="renderHospitalView()" style="padding:8px 10px; font-size:0.9rem;" />
+            <input id="hosp-dob" type="text" placeholder="Geboortedatum (optioneel)" oninput="renderHospitalView()" style="padding:8px 10px; font-size:0.9rem;" />
+          </div>
+        </div>
+        <div class="hospital-summary">
+          <div class="hospital-kpi">
+            <span>Actieve medicijnen</span>
+            <strong id="hosp-count">0</strong>
+          </div>
+          <div class="hospital-kpi">
+            <span>Vaste dagelijkse schema's</span>
+            <strong id="hosp-fixed-count">0</strong>
+          </div>
+          <div class="hospital-kpi">
+            <span>Indien nodig</span>
+            <strong id="hosp-prn-count">0</strong>
+          </div>
+        </div>
+        <div class="excel-table-wrap">
+          <table class="excel-table" aria-label="Medicatielijst voor ziekenhuis">
+            <thead>
+              <tr>
+                <th>Geneesmiddel</th>
+                <th>Tijdstip</th>
+                <th>Frequentie / dag</th>
+                <th>Eenheid</th>
+                <th>Vervang / andere verpakking</th>
+                <th>Opmerking / let op</th>
+              </tr>
+            </thead>
+            <tbody id="hospital-table-body"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- INSTELLINGEN -->
     <section id="view-settings" class="hidden">
-      <div class="export-bar">
+      <div class="export-bar" id="export-bar-settings">
         <span>Overzicht & archief afdrukken of opslaan</span>
         <div class="export-btns">
           <button class="btn-light btn-small" onclick="printCurrentPage()">🖨️ Print / PDF</button>
-          <button class="btn-soft btn-small" onclick="exportOverviewWord()">📄 Word (.doc)</button>
+          <button class="btn-soft btn-small" data-word-export="overview" onclick="exportOverviewWord(this)">📄 Word (.docx)</button>
         </div>
       </div>
-
+      <div id="word-feedback-settings" class="export-feedback hidden" role="status" aria-live="polite"></div>
       <div class="card">
         <h2 style="margin:0 0 12px; font-size:1.1rem;">Bestelreserve</h2>
         <div class="form-group">
@@ -1015,7 +1197,6 @@
         </div>
         <button class="btn-primary" onclick="saveReserve()">Reserve opslaan</button>
       </div>
-
       <div class="card">
         <h2 style="margin:0 0 10px; font-size:1.1rem;">Back-up maken of terugzetten</h2>
         <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
@@ -1027,24 +1208,25 @@
           <input type="file" id="import-file" accept=".json" class="hidden" onchange="importBackup(event)" />
         </div>
       </div>
-
       <div class="card">
         <h2 style="margin:0 0 10px; font-size:1.1rem;">Archief</h2>
         <div id="archive-list"></div>
       </div>
-
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:1.1rem;">Lijst leegmaken</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-top:0;">
+          Verwijder alle ingevoerde medicijnen en begin opnieuw met een lege lijst.
+        </p>
+        <button class="btn-danger btn-small" onclick="resetToDefaults()">Alle medicijnen wissen</button>
+      </div>
     </section>
   </main>
-
   <div id="single-print-area"></div>
-
+  <div id="hospital-print-area"></div>
   <script>
-    const STORAGE_KEY = 'medicatie_kompas_mobiel_v1';
-    const STANDARD_UNITS = ['compr', 'carpule', 'capsule', 'druppel', 'ml', 'zakje', 'ampul', 'pleister', 'pufje', 'stuk'];
-
+    const STORAGE_KEY = 'medicatie_kompas_mobiel_persoonlijk_v1';
+    const STANDARD_UNITS = ['compr', 'carpule', 'capsule', 'druppel', 'ml', 'koffielepel', 'soeplepel', 'zakje', 'ampul', 'pleister', 'pufje', 'stuk'];
     const DEFAULT_MEDS = [];
-
-    // Offline woordenlijst voor automatische herkenning bij het toevoegen/bewerken van medicijnen
     const INDICATION_DICT = [
       { keys: ['asaflow', 'aspirine', 'acetylsalicyl', 'cardioaspirine'], text: 'Bloedplaatjesremmer (preventie van bloedklonters / hart- en herseninfarct)' },
       { keys: ['belsar', 'olmesartan'], text: 'Hoge bloeddruk (hypertensie), soms ook bij nier- of hartbescherming' },
@@ -1078,7 +1260,6 @@
       { keys: ['lyrica', 'pregabaline', 'gabapentine'], text: 'Zenuwpijn, epilepsie of angststoornis' },
       { keys: ['allopurinol', 'zyloric', 'colchicine'], text: 'Jicht / verhoogd urinezuur' }
     ];
-
     function findSuggestedIndication(medName) {
       const q = (medName || '').toLowerCase().trim();
       if (q.length < 3) return '';
@@ -1089,9 +1270,7 @@
       }
       return '';
     }
-
     let lastAutoFilledIndication = '';
-
     function autoSuggestIndication() {
       const name = document.getElementById('f-name').value;
       const indInput = document.getElementById('f-indication');
@@ -1107,7 +1286,6 @@
         hint.textContent = 'Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.';
       }
     }
-
     function applySuggestedIndication(showAlertIfMissing = false) {
       const name = document.getElementById('f-name').value.trim();
       const suggestion = findSuggestedIndication(name);
@@ -1121,39 +1299,48 @@
         alert(name ? `Geen automatische indicatie gevonden voor "${name}". Je kunt het veld zelf invullen.` : 'Vul eerst de naam van het medicijn in.');
       }
     }
-
     let state = loadState();
     let calYear = new Date().getFullYear();
-    let dashboardFilter = null; // null | 'all' | 'warn' | 'danger'
-
+    let dashboardFilter = null;
     function normalizeSub(m) {
+      const factor = Number(m.subFactor);
       return {
         subName: m.subName || (typeof m.substitute === 'string' ? m.substitute : ''),
         subPerBox: Number(m.subPerBox) || 0,
         subUnit: m.subUnit || 'compr',
-        subBoxes: Number(m.subBoxes) || 0
+        subBoxes: Number(m.subBoxes) || 0,
+        subFactor: factor > 0 ? factor : 1,
+        subAddToStock: m.subAddToStock !== undefined ? Boolean(m.subAddToStock) : true
       };
     }
-
     function hasSub(m) {
       return Boolean((m.subName && m.subName.trim()) || Number(m.subPerBox) > 0 || Number(m.subBoxes) > 0);
     }
-
+    function calcSubStock(m) {
+      const sub = normalizeSub(m);
+      const rawTotal = sub.subBoxes * sub.subPerBox;
+      const countedTotal = sub.subAddToStock ? rawTotal * sub.subFactor : 0;
+      return { ...sub, rawTotal, countedTotal };
+    }
     function formatSubLine(m) {
       if (!hasSub(m)) return '';
+      const s = calcSubStock(m);
       const parts = [];
-      if (m.subName && m.subName.trim()) parts.push(m.subName.trim());
-      if (Number(m.subPerBox) > 0) parts.push(`${m.subPerBox}/doos`);
-      if (m.subUnit) parts.push(m.subUnit);
-      if (Number(m.subBoxes) > 0) parts.push(`${m.subBoxes} ${Number(m.subBoxes) === 1 ? 'doos' : 'dozen'}`);
+      if (s.subName && s.subName.trim()) parts.push(s.subName.trim());
+      if (s.subPerBox > 0) parts.push(`${s.subPerBox}/doos`);
+      if (s.subUnit) parts.push(s.subUnit);
+      if (s.subBoxes > 0) parts.push(`${s.subBoxes} ${s.subBoxes === 1 ? 'doos' : 'dozen'}`);
+      if (s.subAddToStock && s.rawTotal > 0) {
+        parts.push(s.subFactor !== 1 ? `+${s.countedTotal} bijgeteld (factor ${s.subFactor})` : `+${s.countedTotal} bijgeteld`);
+      } else if (s.rawTotal > 0) {
+        parts.push('apart (niet bijgeteld)');
+      }
       return parts.join(' · ');
     }
-
     function detectComboNotes(activeMeds) {
       const names = activeMeds.map(m => (m.name || '').toLowerCase());
       const hasAny = (keys) => names.some(n => keys.some(k => n.includes(k)));
       const notes = [];
-
       const bpCount = [
         hasAny(['belsar', 'olmesartan', 'losartan', 'valsartan', 'perindopril', 'ramipril', 'lisinopril', 'enalapril']),
         hasAny(['lercanidipine', 'amlodipine', 'nifedipine']),
@@ -1161,7 +1348,6 @@
         hasAny(['burinex', 'bumetanide', 'furosemide', 'lasix', 'torasemide', 'spironolacton']),
         hasAny(['bisoprolol', 'metoprolol', 'atenolol', 'nebivolol'])
       ].filter(Boolean).length;
-
       if (bpCount >= 2) {
         notes.push('Meerdere bloeddruk- of vochtmiddelen tegelijk: verhoogde kans op lage bloeddruk of duizeligheid.');
       }
@@ -1175,7 +1361,6 @@
       }
       return notes;
     }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1190,7 +1375,7 @@
                 indication: (m.indication && m.indication.trim()) ? m.indication : findSuggestedIndication(m.name),
                 intakeMoment: m.intakeMoment || '',
                 intakeTime: m.intakeTime || '',
-              interactions: m.interactions || ''
+                interactions: m.interactions || ''
               }))
             };
           }
@@ -1201,25 +1386,21 @@
         meds: JSON.parse(JSON.stringify(DEFAULT_MEDS))
       };
     }
-
     function persistState(msg = 'Opgeslagen op dit toestel') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       const pill = document.getElementById('save-status');
       pill.textContent = msg;
       setTimeout(() => { pill.textContent = 'Opgeslagen op dit toestel'; }, 1800);
     }
-
     function startOfToday() {
       const d = new Date();
       return new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
-
     function addDays(date, days) {
       const res = new Date(date.getFullYear(), date.getMonth(), date.getDate());
       res.setDate(res.getDate() + Math.floor(days));
       return res;
     }
-
     function fmtDate(date) {
       if (!date) return '—';
       const dd = String(date.getDate()).padStart(2, '0');
@@ -1227,24 +1408,27 @@
       const yyyy = date.getFullYear();
       return `${dd}-${mm}-${yyyy}`;
     }
-
     function formatIntake(med) {
-      const parts = [];
-      if (med.intakeMoment) parts.push(med.intakeMoment);
-      if (med.intakeTime) parts.push(`om ${med.intakeTime}`);
-      return parts.join(' ');
+      const sched = normalizeSchedule(med);
+      if (!sched.length) return '';
+      return sched.map(s => {
+        const parts = [];
+        if (s.moment) parts.push(s.moment);
+        if (s.time) parts.push(`om ${s.time}`);
+        return parts.join(' ');
+      }).join(' · ');
     }
-
     function calcMed(med) {
-      const total = (Number(med.boxes) || 0) * (Number(med.perBox) || 0) + (Number(med.loose) || 0);
+      const baseTotal = (Number(med.boxes) || 0) * (Number(med.perBox) || 0) + (Number(med.loose) || 0);
+      const sub = calcSubStock(med);
+      const total = med.asNeeded ? baseTotal : baseTotal + sub.countedTotal;
       if (med.asNeeded || !med.dailyDose || Number(med.dailyDose) <= 0) {
-        return { total, daysLeft: null, endDate: null, orderDate: null, status: 'neutral', statusText: 'Indien nodig' };
+        return { baseTotal, subAdded: sub.countedTotal, subRawTotal: sub.rawTotal, subAddToStock: sub.subAddToStock, total, daysLeft: null, endDate: null, orderDate: null, status: 'neutral', statusText: 'Indien nodig' };
       }
       const daysLeft = Math.floor(total / Number(med.dailyDose));
       const today = startOfToday();
       const endDate = addDays(today, daysLeft);
       const orderDate = addDays(endDate, -state.reserveDays);
-
       let status = 'ok';
       let statusText = 'Voldoende';
       if (daysLeft <= state.reserveDays) {
@@ -1254,67 +1438,55 @@
         status = 'warn';
         statusText = 'Binnenkort bestellen';
       }
-      return { total, daysLeft, endDate, orderDate, status, statusText };
+      return { baseTotal, subAdded: sub.countedTotal, subRawTotal: sub.rawTotal, subAddToStock: sub.subAddToStock, total, daysLeft, endDate, orderDate, status, statusText };
     }
-
     function sortAlpha(arr) {
       return arr.slice().sort((a, b) => a.name.localeCompare(b.name, 'nl', { sensitivity: 'base' }));
     }
-
     function switchView(view) {
-      ['dashboard', 'form', 'calendar', 'settings'].forEach(v => {
+      ['dashboard', 'hospital', 'form', 'calendar', 'archive', 'settings'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
         document.getElementById('nav-' + v).classList.toggle('active', v === view);
       });
       if (view === 'dashboard') renderDashboard();
+      if (view === 'hospital') renderHospitalView();
       if (view === 'calendar') renderCalendar();
+      if (view === 'archive') renderArchive();
       if (view === 'settings') renderSettings();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
     function toggleDashboardFilter(filter) {
-      if (dashboardFilter === filter) {
-        dashboardFilter = null;
-      } else {
-        dashboardFilter = filter;
-      }
+      dashboardFilter = dashboardFilter === filter ? null : filter;
       renderDashboard();
     }
-
     function clearDashboardFilter() {
       dashboardFilter = null;
       renderDashboard();
     }
-
     function renderDashboard() {
       const active = sortAlpha(state.meds.filter(m => !m.archived));
       let soonCount = 0;
       let urgentCount = 0;
       const urgentNames = [];
-
       const enriched = active.map(m => {
         const c = calcMed(m);
         if (c.status === 'danger') { urgentCount++; urgentNames.push(m.name); }
         if (c.status === 'warn') soonCount++;
         return { med: m, calc: c };
       });
-
       document.getElementById('stat-active').textContent = active.length;
       document.getElementById('stat-soon').textContent = soonCount;
       document.getElementById('stat-urgent').textContent = urgentCount;
-
       document.querySelectorAll('.stats .stat-card').forEach(btn => {
         const f = btn.dataset.filter;
         const isSelected = dashboardFilter === f;
         btn.classList.toggle('active-filter', isSelected);
         btn.setAttribute('aria-pressed', String(isSelected));
       });
-
       const filtered = enriched.filter(({ calc }) => {
         if (!dashboardFilter || dashboardFilter === 'all') return true;
         return calc.status === dashboardFilter;
       });
-
       const banner = document.getElementById('filter-banner');
       const bannerText = document.getElementById('filter-banner-text');
       if (dashboardFilter) {
@@ -1328,7 +1500,6 @@
       } else {
         banner.classList.add('hidden');
       }
-
       const comboNotes = detectComboNotes(active);
       const urgentBox = document.getElementById('urgent-box');
       let alertHtml = '';
@@ -1343,7 +1514,6 @@
         </div>`;
       }
       urgentBox.innerHTML = alertHtml;
-
       const list = document.getElementById('med-list');
       if (filtered.length === 0) {
         const emptyMsg = dashboardFilter && dashboardFilter !== 'all'
@@ -1352,17 +1522,24 @@
         list.innerHTML = `<div class="card empty" style="grid-column:1/-1;">${emptyMsg}</div>`;
         return;
       }
-
       list.innerHTML = filtered.map(({ med, calc }) => {
+        const sub = calcSubStock(med);
         const intakeStr = formatIntake(med);
         const indHtml = med.indication ? `<div class="med-indication">💡 ${escapeHtml(med.indication)}</div>` : '';
         const intakeHtml = intakeStr ? `<div class="med-time">🕒 ${escapeHtml(intakeStr)}</div>` : '';
         const noteHtml = med.note ? `<div class="med-sub" style="margin-top:4px;">📝 ${escapeHtml(med.note)}</div>` : '';
         const interHtml = med.interactions ? `<div class="med-interactions">⚠️ ${escapeHtml(med.interactions)}</div>` : '';
-        const bcfiHtml = `<a class="med-bcfi-link" href="https://www.bcfi.be/nl/chapters" target="_blank" rel="noopener noreferrer">BCFI Repertorium openen</a>`;
+        const cleanMedQuery = encodeURIComponent(med.name.replace(/\s+\d+([.,]\d+)?\s*(mg|g|mcg|ml|µg|ie|ui)?/gi, '').trim() || med.name);
+        const faggUrl = `https://geneesmiddelendatabank.fagg-afmps.be/nl/results?query=${cleanMedQuery}`;
+        const bcfiUrl = `https://www.bcfi.be/nl/start?search=${cleanMedQuery}`;
+        const bcfiHtml = `
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+            <a class="med-bcfi-link" style="margin-top:0; background:#e6f4f1; padding:4px 9px; border-radius:8px; text-decoration:none; border:1px solid #b8dfd3;" href="${faggUrl}" target="_blank" rel="noopener noreferrer">📄 Bijsluiter &amp; nevenwerkingen (FAGG)</a>
+            <a class="med-bcfi-link" style="margin-top:0;" href="${bcfiUrl}" target="_blank" rel="noopener noreferrer">BCFI zoeken</a>
+          </div>`;
         const subBoxHtml = hasSub(med) ? `
           <div class="med-alt-box">
-            <div class="med-alt-title">🔄 Vervangmedicijn</div>
+            <div class="med-alt-title">🔄 Vervangmedicijn / andere dosis of verpakking</div>
             ${med.subName ? `<div class="med-alt-name">${escapeHtml(med.subName)}</div>` : ''}
             <div class="med-alt-grid">
               <div class="med-alt-item">
@@ -1378,8 +1555,18 @@
                 <strong>${Number(med.subBoxes) > 0 ? med.subBoxes : '—'}</strong>
               </div>
             </div>
+            ${sub.rawTotal > 0 ? `
+              <div style="font-size:0.78rem; color:#0f5132; margin-top:6px;">
+                ${sub.subAddToStock
+                  ? `Bijgeteld bij voorraad: <strong>+${sub.countedTotal}</strong> (factor ${sub.subFactor})`
+                  : 'Niet bijgeteld bij voorraad (apart gehouden)'}
+              </div>
+            ` : ''}
           </div>
         ` : '';
+        const stockText = calc.subAdded > 0
+          ? `${med.boxes} ${med.boxes === 1 ? 'doos' : 'dozen'}${med.loose > 0 ? ` + ${med.loose} los` : ''} + ${calc.subAdded} vervang = ${calc.total} st`
+          : `${med.boxes} ${med.boxes === 1 ? 'doos' : 'dozen'}${med.loose > 0 ? ` + ${med.loose} los` : ''} (${calc.total} st)`;
         return `
           <div class="card">
             <div>
@@ -1397,12 +1584,11 @@
                 </div>
                 <span class="badge ${calc.status}">${calc.statusText}</span>
               </div>
-
               ${med.asNeeded ? '' : `
                 <div class="med-grid">
                   <div class="info-item">
                     <span>In huis</span>
-                    <strong>${med.boxes} ${med.boxes === 1 ? 'doos' : 'dozen'}${med.loose > 0 ? ` + ${med.loose} los` : ''} (${calc.total} st)</strong>
+                    <strong>${stockText}</strong>
                   </div>
                   <div class="info-item">
                     <span>Nog voor</span>
@@ -1420,7 +1606,6 @@
               `}
               ${subBoxHtml}
             </div>
-
             <div class="actions">
               ${med.asNeeded ? '' : `
                 <button class="btn-soft btn-small" onclick="adjustBoxes('${med.id}', 1)">+1 doos</button>
@@ -1428,15 +1613,14 @@
               `}
               <button class="btn-light btn-small" onclick="editMed('${med.id}')">Aanpassen</button>
               <button class="btn-light btn-small" title="Print / PDF dit medicijn" onclick="printSingleMed('${med.id}')">🖨️</button>
-              <button class="btn-light btn-small" title="Word-document van dit medicijn" onclick="exportSingleWord('${med.id}')">📄</button>
-              <button class="btn-light btn-small" onclick="archiveMed('${med.id}')">Archief</button>
+              <button class="btn-light btn-small" data-word-id="${med.id}" title="Word-document van dit medicijn" onclick="exportSingleWord('${med.id}', this)">📄</button>
+              <button class="btn-light btn-small" onclick="archiveMed('${med.id}')">Archiveren</button>
               <button class="btn-trash" title="Definitief verwijderen" aria-label="Verwijder ${escapeHtml(med.name)}" onclick="deleteMed('${med.id}')">🗑️</button>
             </div>
           </div>
         `;
       }).join('');
     }
-
     function adjustBoxes(id, delta) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
@@ -1444,15 +1628,133 @@
       persistState(delta > 0 ? '+1 doos opgeslagen' : '−1 doos opgeslagen');
       renderDashboard();
     }
+    function setUnitQuick(unitVal) {
+      const sel = document.getElementById('f-unit');
+      sel.value = unitVal;
+      toggleCustomUnit();
+    }
+    function updateFormStockPreview() {
+      const box = document.getElementById('form-stock-preview-body');
+      if (!box) return;
+      const asNeeded = document.getElementById('f-asneeded').checked;
+      if (asNeeded) {
+        box.innerHTML = 'Alleen indien nodig — geen vaste dagelijkse voorraadberekening.';
+        return;
+      }
+      const selUnit = document.getElementById('f-unit').value;
+      const unit = selUnit === 'custom'
+        ? (document.getElementById('f-unit-custom').value.trim() || 'eenheid')
+        : selUnit;
+      const daily = parseFloat(document.getElementById('f-daily').value) || 0;
+      const perBox = parseInt(document.getElementById('f-perbox').value, 10) || 0;
+      const boxes = parseInt(document.getElementById('f-boxes').value, 10) || 0;
+      const loose = parseInt(document.getElementById('f-loose').value, 10) || 0;
+      const baseTotal = boxes * perBox + loose;
+      const subPerBox = parseInt(document.getElementById('f-sub-perbox').value, 10) || 0;
+      const subBoxes = parseInt(document.getElementById('f-sub-boxes').value, 10) || 0;
+      const subFactor = parseFloat(document.getElementById('f-sub-factor').value) || 1;
+      const subAddToStock = document.getElementById('f-sub-add-stock').checked;
+      const subRaw = subBoxes * subPerBox;
+      const subAdded = subAddToStock ? subRaw * subFactor : 0;
+      const total = baseTotal + subAdded;
 
+      if (daily <= 0) {
+        box.innerHTML = `Totale voorraad: <strong>${total} ${escapeHtml(unit)}</strong>${subAdded > 0 ? ` (incl. +${subAdded} vervang)` : ''} · Vul een geldig aantal per dag in (&gt; 0) om het aantal dagen te berekenen.`;
+        return;
+      }
+      const daysLeft = Math.floor(total / daily);
+      const today = startOfToday();
+      const endDate = addDays(today, daysLeft);
+      const orderDate = addDays(endDate, -state.reserveDays);
+      box.innerHTML = `
+        <div class="med-alt-grid" style="margin-top:4px;">
+          <div class="med-alt-item"><span>Totaal per dag</span><strong>${daily} ${escapeHtml(unit)}</strong></div>
+          <div class="med-alt-item"><span>Totale voorraad</span><strong>${total} ${escapeHtml(unit)}</strong></div>
+          <div class="med-alt-item"><span>Nog voor</span><strong>${daysLeft} dagen</strong></div>
+        </div>
+        <div style="font-size:0.8rem; color:#3d6359; margin-top:6px;">
+          ${subAdded > 0 ? `Vervang/andere verpakking bijgeteld: <strong>+${subAdded}</strong> · ` : ''}Bestellen tegen: <strong>${fmtDate(orderDate)}</strong> · Op rond: <strong>${fmtDate(endDate)}</strong>
+        </div>
+      `;
+    }
+    function applyDailyMlPreset(mlValue) {
+      setUnitQuick('ml');
+      const dailyInput = document.getElementById('f-daily');
+      dailyInput.value = String(mlValue);
+      updateFormStockPreview();
+      dailyInput.focus();
+    }
+    function applyDailyMlCustom() {
+      setUnitQuick('ml');
+      const dailyInput = document.getElementById('f-daily');
+      dailyInput.value = '';
+      dailyInput.placeholder = 'bv. 7.5 of 25';
+      updateFormStockPreview();
+      dailyInput.focus();
+    }
+    function updateUnitHintsAndLabels() {
+      const sel = document.getElementById('f-unit').value;
+      const dailyHint = document.getElementById('daily-unit-hint');
+      const perboxLabel = document.getElementById('label-f-perbox');
+      const perboxInput = document.getElementById('f-perbox');
+      const perboxHint = document.getElementById('perbox-unit-hint');
+      const boxesLabel = document.getElementById('label-f-boxes');
+      const looseLabel = document.getElementById('label-f-loose');
+      if (!dailyHint || !perboxLabel || !perboxInput || !perboxHint || !boxesLabel || !looseLabel) return;
+
+      if (sel === 'ml') {
+        dailyHint.textContent = 'Vul het totaal aantal ml per dag in (bv. 5, 10, 15, 20…).';
+        perboxLabel.textContent = 'Aantal ml per flesje / flacon';
+        perboxInput.placeholder = 'bv. 100 of 200 (ml)';
+        perboxHint.textContent = 'Kijk op het flesje hoeveel ml er in één vol flesje zit (bv. 100, 150 of 200 ml).';
+        boxesLabel.textContent = 'Volledige flesjes / flacons';
+        looseLabel.textContent = 'Resterende ml in open flesje (optioneel)';
+      } else if (sel === 'koffielepel') {
+        dailyHint.textContent = 'Voor koffielepel vul je gewoon het aantal lepels per dag in: 1, 2, 3… (1 koffielepel ≈ 5 ml).';
+        perboxLabel.textContent = 'Aantal koffielepels per flesje';
+        perboxInput.placeholder = 'bv. 40 (bij flesje 200 ml)';
+        perboxHint.textContent = 'Tip: deel de ml van het flesje door 5 (bv. 200 ml ÷ 5 = 40 koffielepels).';
+        boxesLabel.textContent = 'Volledige flesjes';
+        looseLabel.textContent = 'Losse / resterende koffielepels (optioneel)';
+      } else if (sel === 'soeplepel') {
+        dailyHint.textContent = 'Voor soeplepel vul je gewoon het aantal lepels per dag in: 1, 2, 3… (1 soeplepel ≈ 15 ml).';
+        perboxLabel.textContent = 'Aantal soeplepels per flesje';
+        perboxInput.placeholder = 'bv. 13 (bij flesje 200 ml)';
+        perboxHint.textContent = 'Tip: deel de ml van het flesje door 15 (bv. 200 ml ÷ 15 ≈ 13 soeplepels).';
+        boxesLabel.textContent = 'Volledige flesjes';
+        looseLabel.textContent = 'Losse / resterende soeplepels (optioneel)';
+      } else if (sel === 'pufje') {
+        dailyHint.textContent = 'Voor pufje vul je gewoon het aantal pufjes per dag in: 1, 2, 4…';
+        perboxLabel.textContent = 'Aantal pufjes per inhalator';
+        perboxInput.placeholder = 'bv. 120 of 200';
+        perboxHint.textContent = 'Het totaal aantal dosissen/pufjes staat op het doosje of de inhalator.';
+        boxesLabel.textContent = 'Volledige inhalators';
+        looseLabel.textContent = 'Resterende pufjes in open inhalator (optioneel)';
+      } else if (sel === 'zakje') {
+        dailyHint.textContent = 'Voor zakje vul je gewoon het aantal zakjes per dag in: 1, 2, 3…';
+        perboxLabel.textContent = 'Aantal zakjes per doos';
+        perboxInput.placeholder = 'bv. 20 of 30';
+        perboxHint.textContent = 'Vul in hoeveel zakjes er in één volle doos zitten.';
+        boxesLabel.textContent = 'Volledige dozen';
+        looseLabel.textContent = 'Losse zakjes (optioneel)';
+      } else {
+        dailyHint.textContent = 'Voor koffielepel, soeplepel, zakje of pufje vul je gewoon het aantal in (1, 2, 3…). Tip: 1 koffielepel ≈ 5 ml · 1 soeplepel ≈ 15 ml.';
+        perboxLabel.textContent = 'Aantal per doos / flesje';
+        perboxInput.placeholder = 'bv. 100';
+        perboxHint.textContent = 'Vul in hoeveel stuks, zakjes, pufjes of ml er in één doos of flesje zitten.';
+        boxesLabel.textContent = 'Volledige dozen / flesjes';
+        looseLabel.textContent = 'Losse tabletten / stuks / ml (optioneel)';
+      }
+    }
     function toggleCustomUnit() {
       const isCustom = document.getElementById('f-unit').value === 'custom';
       document.getElementById('custom-unit-group').classList.toggle('hidden', !isCustom);
+      updateUnitHintsAndLabels();
+      updateFormStockPreview();
       if (isCustom) {
         document.getElementById('f-unit-custom').focus();
       }
     }
-
     function toggleSubCustomUnit() {
       const isCustom = document.getElementById('f-sub-unit').value === 'custom';
       document.getElementById('sub-custom-unit-group').classList.toggle('hidden', !isCustom);
@@ -1460,13 +1762,91 @@
         document.getElementById('f-sub-unit-custom').focus();
       }
     }
-
-    function clearIntakeTime() {
-      const el = document.getElementById('f-intake-time');
-      el.value = '';
-      el.blur();
+    const STANDARD_INTAKE_MOMENTS = [
+      'Morgend (ochtend)', 'Middag', 'Avond', 'Voor het ontbijt', 'Bij het ontbijt', 'Na het ontbijt',
+      'Voor het middageten', 'Bij het middageten', 'Na het middageten', 'In de loop van de dag (bepaald uur)',
+      'Voor het avondeten', 'Bij het avondeten', 'Na het avondeten', 'Voor het slapen gaan', 'Op een vast uur', 'Bij pijn'
+    ];
+    function normalizeSchedule(med) {
+      if (Array.isArray(med.intakeSchedule) && med.intakeSchedule.length > 0) {
+        return med.intakeSchedule
+          .map(s => ({ moment: (s.moment || '').trim(), time: (s.time || '').trim() }))
+          .filter(s => s.moment || s.time);
+      }
+      if (med.intakeMoment || med.intakeTime) {
+        return [{ moment: (med.intakeMoment || '').trim(), time: (med.intakeTime || '').trim() }];
+      }
+      return [];
     }
-
+    function renderIntakeRows(rows = []) {
+      const list = document.getElementById('intake-schedule-list');
+      const items = rows.length ? rows : [{ moment: '', time: '' }];
+      list.innerHTML = items.map((item, idx) => {
+        const mVal = item.moment || '';
+        const isStandard = !mVal || STANDARD_INTAKE_MOMENTS.includes(mVal);
+        const selectVal = isStandard ? mVal : 'custom';
+        const customText = isStandard ? '' : mVal;
+        const optionsHtml = [
+          '<option value="">— Kies moment —</option>',
+          ...STANDARD_INTAKE_MOMENTS.map(opt => `<option value="${escapeHtml(opt)}" ${selectVal === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`),
+          `<option value="custom" ${selectVal === 'custom' ? 'selected' : ''}>Andere (zelf invullen)…</option>`
+        ].join('');
+        return `
+          <div data-row-idx="${idx}" class="intake-row" style="background:#f8fbfa; border:1px solid var(--border); border-radius:12px; padding:10px; display:grid; grid-template-columns:1.4fr 1fr auto; gap:8px; align-items:start;">
+            <select class="intake-moment-select" onchange="toggleIntakeRowCustom(this); syncDailyFromIntakeRows();">${optionsHtml}</select>
+            <input type="time" class="intake-time-input" value="${escapeHtml(item.time || '')}" aria-label="Uur van inname" onchange="syncDailyFromIntakeRows()" />
+            <button type="button" class="btn-light btn-small" title="Verwijder tijdstip" onclick="removeIntakeRow(this)">✕</button>
+            <div class="intake-row-custom ${selectVal === 'custom' ? '' : 'hidden'}" style="grid-column:1/-1;">
+              <input type="text" class="intake-moment-custom" value="${escapeHtml(customText)}" placeholder="Eigen tijdstip (bv. om de 6 uur, bij koorts)" oninput="syncDailyFromIntakeRows()" />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    function toggleIntakeRowCustom(selectEl) {
+      const card = selectEl.closest('[data-row-idx]');
+      const customWrap = card.querySelector('.intake-row-custom');
+      const isCustom = selectEl.value === 'custom';
+      customWrap.classList.toggle('hidden', !isCustom);
+      if (isCustom) card.querySelector('.intake-moment-custom').focus();
+    }
+    function syncDailyFromIntakeRows() {
+      const asNeeded = document.getElementById('f-asneeded').checked;
+      if (asNeeded) return;
+      const rows = readIntakeRowsFromForm();
+      if (rows.length > 0) {
+        document.getElementById('f-daily').value = String(rows.length);
+        updateFormStockPreview();
+      }
+    }
+    function addIntakeRow(row = { moment: '', time: '' }) {
+      const current = readIntakeRowsFromForm();
+      current.push(row);
+      renderIntakeRows(current);
+      const asNeeded = document.getElementById('f-asneeded').checked;
+      if (!asNeeded) {
+        const totalRows = document.querySelectorAll('#intake-schedule-list [data-row-idx]').length;
+        if (totalRows > 0) {
+          document.getElementById('f-daily').value = String(totalRows);
+          updateFormStockPreview();
+        }
+      }
+    }
+    function removeIntakeRow(btn) {
+      const current = readIntakeRowsFromForm();
+      const idx = Number(btn.closest('[data-row-idx]').dataset.rowIdx);
+      current.splice(idx, 1);
+      renderIntakeRows(current.length ? current : [{ moment: '', time: '' }]);
+      syncDailyFromIntakeRows();
+    }
+    function readIntakeRowsFromForm() {
+      return Array.from(document.querySelectorAll('#intake-schedule-list [data-row-idx]')).map(card => {
+        const sel = card.querySelector('.intake-moment-select').value;
+        const custom = card.querySelector('.intake-moment-custom').value.trim();
+        const time = card.querySelector('.intake-time-input').value.trim();
+        return { moment: sel === 'custom' ? custom : sel, time };
+      }).filter(r => r.moment || r.time);
+    }
     function openAddForm() {
       document.getElementById('form-title').textContent = 'Medicijn toevoegen';
       document.getElementById('f-id').value = '';
@@ -1480,8 +1860,9 @@
       toggleSubCustomUnit();
       document.getElementById('f-sub-perbox').value = '0';
       document.getElementById('f-sub-boxes').value = '0';
-      document.getElementById('f-intake-moment').value = '';
-      clearIntakeTime();
+      document.getElementById('f-sub-factor').value = '1';
+      document.getElementById('f-sub-add-stock').checked = true;
+      renderIntakeRows([{ moment: '', time: '' }]);
       document.getElementById('f-unit').value = 'compr';
       document.getElementById('f-unit-custom').value = '';
       toggleCustomUnit();
@@ -1493,33 +1874,33 @@
       document.getElementById('f-note').value = '';
       document.getElementById('f-interactions').value = '';
       toggleAsNeeded();
+      updateFormStockPreview();
       switchView('form');
     }
-
     function editMed(id) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
+      const sub = normalizeSub(m);
       document.getElementById('form-title').textContent = 'Medicijn aanpassen';
       document.getElementById('f-id').value = m.id;
       document.getElementById('f-name').value = m.name;
       document.getElementById('f-indication').value = m.indication || '';
       lastAutoFilledIndication = '';
       document.getElementById('indication-hint').textContent = 'Algemene indicatie — geen medisch advies. Volg altijd de bijsluiter of het voorschrift van je arts.';
-      document.getElementById('f-sub-name').value = m.subName || m.substitute || '';
-      const su = m.subUnit || 'compr';
-      if (STANDARD_UNITS.includes(su)) {
-        document.getElementById('f-sub-unit').value = su;
+      document.getElementById('f-sub-name').value = sub.subName;
+      if (STANDARD_UNITS.includes(sub.subUnit)) {
+        document.getElementById('f-sub-unit').value = sub.subUnit;
         document.getElementById('f-sub-unit-custom').value = '';
       } else {
         document.getElementById('f-sub-unit').value = 'custom';
-        document.getElementById('f-sub-unit-custom').value = su;
+        document.getElementById('f-sub-unit-custom').value = sub.subUnit;
       }
       toggleSubCustomUnit();
-      document.getElementById('f-sub-perbox').value = m.subPerBox || 0;
-      document.getElementById('f-sub-boxes').value = m.subBoxes || 0;
-      document.getElementById('f-intake-moment').value = m.intakeMoment || '';
-      document.getElementById('f-intake-time').value = m.intakeTime ? m.intakeTime : '';
-
+      document.getElementById('f-sub-perbox').value = sub.subPerBox;
+      document.getElementById('f-sub-boxes').value = sub.subBoxes;
+      document.getElementById('f-sub-factor').value = sub.subFactor;
+      document.getElementById('f-sub-add-stock').checked = sub.subAddToStock;
+      renderIntakeRows(normalizeSchedule(m));
       const u = m.unit || 'compr';
       if (STANDARD_UNITS.includes(u)) {
         document.getElementById('f-unit').value = u;
@@ -1529,7 +1910,6 @@
         document.getElementById('f-unit-custom').value = u;
       }
       toggleCustomUnit();
-
       document.getElementById('f-daily').value = m.dailyDose;
       document.getElementById('f-asneeded').checked = !!m.asNeeded;
       document.getElementById('f-perbox').value = m.perBox;
@@ -1538,14 +1918,14 @@
       document.getElementById('f-note').value = m.note || '';
       document.getElementById('f-interactions').value = m.interactions || '';
       toggleAsNeeded();
+      updateFormStockPreview();
       switchView('form');
     }
-
     function toggleAsNeeded() {
       const isAsNeeded = document.getElementById('f-asneeded').checked;
       document.getElementById('stock-fields').classList.toggle('hidden', isAsNeeded);
+      updateFormStockPreview();
     }
-
     function saveMed() {
       const id = document.getElementById('f-id').value;
       const name = document.getElementById('f-name').value.trim();
@@ -1562,8 +1942,8 @@
           return;
         }
       }
-
       const asNeeded = document.getElementById('f-asneeded').checked;
+      const subFactorRaw = parseFloat(document.getElementById('f-sub-factor').value);
       const obj = {
         id: id || ('m_' + Date.now()),
         name,
@@ -1574,8 +1954,11 @@
           : document.getElementById('f-sub-unit').value),
         subPerBox: parseInt(document.getElementById('f-sub-perbox').value, 10) || 0,
         subBoxes: parseInt(document.getElementById('f-sub-boxes').value, 10) || 0,
-        intakeMoment: document.getElementById('f-intake-moment').value,
-        intakeTime: document.getElementById('f-intake-time').value,
+        subFactor: subFactorRaw > 0 ? subFactorRaw : 1,
+        subAddToStock: document.getElementById('f-sub-add-stock').checked,
+        intakeSchedule: readIntakeRowsFromForm(),
+        intakeMoment: (readIntakeRowsFromForm()[0]?.moment || ''),
+        intakeTime: (readIntakeRowsFromForm()[0]?.time || ''),
         unit,
         dailyDose: asNeeded ? 0 : (parseFloat(document.getElementById('f-daily').value) || 0),
         perBox: asNeeded ? 0 : (parseInt(document.getElementById('f-perbox').value, 10) || 0),
@@ -1586,7 +1969,6 @@
         note: document.getElementById('f-note').value.trim(),
         interactions: document.getElementById('f-interactions').value.trim()
       };
-
       if (id) {
         const idx = state.meds.findIndex(x => x.id === id);
         if (idx >= 0) {
@@ -1596,11 +1978,9 @@
       } else {
         state.meds.push(obj);
       }
-
       persistState('Medicijn opgeslagen');
       switchView('dashboard');
     }
-
     function archiveMed(id) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
@@ -1609,7 +1989,6 @@
       persistState('Gearchiveerd');
       renderDashboard();
     }
-
     function deleteMed(id) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
@@ -1617,47 +1996,59 @@
       state.meds = state.meds.filter(x => x.id !== id);
       persistState('Verwijderd');
       renderDashboard();
-      if (!document.getElementById('view-settings').classList.contains('hidden')) {
-        renderSettings();
-      }
+      if (!document.getElementById('view-archive').classList.contains('hidden')) renderArchive();
+      if (!document.getElementById('view-settings').classList.contains('hidden')) renderSettings();
     }
-
+    function renderArchive() {
+      const archived = sortAlpha(state.meds.filter(m => m.archived));
+      const box = document.getElementById('archive-page-list');
+      if (archived.length === 0) {
+        box.innerHTML = `<div class="empty">Er staan momenteel geen medicijnen in het archief.</div>`;
+        return;
+      }
+      box.innerHTML = archived.map(m => `
+        <div class="cal-event">
+          <div>
+            <strong>${escapeHtml(m.name)}</strong>
+            ${m.indication ? `<div style="font-size:0.82rem; color:var(--muted);">${escapeHtml(m.indication)}</div>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button class="btn-soft btn-small" onclick="restoreMed('${m.id}')">↩️ Terugzetten naar de lijst</button>
+            <button class="btn-trash" style="margin-left:0;" title="Definitief verwijderen" onclick="deleteMed('${m.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
     function restoreMed(id) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
       m.archived = false;
-      persistState('Teruggezet');
+      persistState('Teruggezet naar de lijst');
+      renderArchive();
       renderSettings();
     }
-
     function changeYear(delta) {
       calYear += delta;
       renderCalendar();
     }
-
     function selectYear(y) {
       calYear = y;
       renderCalendar();
     }
-
     function renderCalendar() {
       document.getElementById('cal-year-label').textContent = calYear;
       const baseYear = new Date().getFullYear();
-
       const years = [baseYear, baseYear + 1, baseYear + 2, baseYear + 3, baseYear + 4];
       if (!years.includes(calYear)) years.push(calYear);
       years.sort((a, b) => a - b);
-
       document.getElementById('year-tabs').innerHTML = years.map(y => `
         <button class="year-tab ${y === calYear ? 'active' : ''}" onclick="selectYear(${y})">${y}</button>
       `).join('');
-
       const monthNames = [
         'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
         'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
       ];
       const byMonth = Array.from({ length: 12 }, () => []);
-
       sortAlpha(state.meds.filter(m => !m.archived && !m.asNeeded)).forEach(m => {
         const c = calcMed(m);
         if (c.orderDate && c.orderDate.getFullYear() === calYear) {
@@ -1667,17 +2058,14 @@
           byMonth[c.endDate.getMonth()].push({ date: c.endDate, type: 'end', name: m.name });
         }
       });
-
       const showEmpty = document.getElementById('cal-show-empty').checked;
       const container = document.getElementById('calendar-list');
       let anyShown = false;
       let html = '';
-
       for (let m = 0; m < 12; m++) {
         const items = byMonth[m].sort((a, b) => a.date - b.date || a.name.localeCompare(b.name, 'nl'));
         if (items.length === 0 && !showEmpty) continue;
         anyShown = true;
-
         html += `<div class="month-card">
           <div class="month-title">
             <span>${monthNames[m]} ${calYear}</span>
@@ -1700,12 +2088,10 @@
           }
         </div>`;
       }
-
       container.innerHTML = anyShown
         ? html
         : `<div class="card empty" style="grid-column:1/-1;">Geen geplande bestel- of einddatums in ${calYear}.</div>`;
     }
-
     function renderSettings() {
       document.getElementById('s-reserve').value = state.reserveDays;
       const archived = sortAlpha(state.meds.filter(m => m.archived));
@@ -1724,19 +2110,21 @@
         </div>
       `).join('');
     }
-
-    /* PRINTEN / PDF / WORD EXPORT */
     function printCurrentPage() {
       document.body.classList.remove('print-single');
       window.print();
     }
-
     function printSingleMed(id) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
       const c = calcMed(m);
       const intakeStr = formatIntake(m);
       const area = document.getElementById('single-print-area');
+      const stockLabel = m.asNeeded
+        ? '—'
+        : (c.subAdded > 0
+          ? `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} + ${c.subAdded} vervang = ${c.total} st`
+          : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`);
       area.innerHTML = `
         <div style="font-family:Arial,sans-serif; color:#162422;">
           <h1 style="color:#0f766e; margin:0 0 4px;">Medicatie Kompas — Medicijnfiche</h1>
@@ -1746,17 +2134,16 @@
             <p style="margin:0 0 14px; font-size:14px;"><strong>Status:</strong> ${c.statusText}</p>
             <table style="width:100%; border-collapse:collapse; font-size:14px;">
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Waarvoor voorgeschreven</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.indication ? escapeHtml(m.indication) : '—'}</td></tr>
-              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Vervangmedicijn</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${hasSub(m) ? escapeHtml(formatSubLine(m)) : '—'}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Vervang / andere verpakking</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${hasSub(m) ? escapeHtml(formatSubLine(m)) : '—'}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Tijdstip van inname</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${intakeStr ? escapeHtml(intakeStr) : '—'}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Dagelijkse inname</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Aantal per doos</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : m.perBox}</td></tr>
-              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad in huis</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
+              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad in huis</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${stockLabel}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Nog voor</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${c.daysLeft === null ? '—' : `${c.daysLeft} dagen`}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Bestellen tegen</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.orderDate)}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Voorraad op rond</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${fmtDate(c.endDate)}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Opmerking</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.note ? escapeHtml(m.note) : '—'}</td></tr>
               <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>Wisselwerkingen / combinaties</strong></td><td style="padding:8px; border:1px solid #dce5e3;">${m.interactions ? escapeHtml(m.interactions) : '—'}</td></tr>
-              <tr><td style="padding:8px; border:1px solid #dce5e3; background:#f4f7f6;"><strong>BCFI Repertorium</strong></td><td style="padding:8px; border:1px solid #dce5e3;">https://www.bcfi.be/nl/chapters</td></tr>
             </table>
           </div>
         </div>
@@ -1766,130 +2153,440 @@
       setTimeout(() => { document.body.classList.remove('print-single'); }, 300);
     }
 
-    function downloadWordDoc(filename, bodyHtml) {
-      const html = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:w="urn:schemas-microsoft-com:office:word"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="utf-8"><title>Medicatie Kompas</title></head>
-        <body style="font-family:Calibri,Arial,sans-serif; color:#162422;">
-          ${bodyHtml}
-        </body></html>`;
-      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    const DOCX_LIB_URLS = [
+      'https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.min.js',
+      'https://unpkg.com/docx@8.5.0/build/index.umd.min.js'
+    ];
+    let docxLibPromise = null;
+    function loadDocxLibrary() {
+      if (window.docx && window.docx.Document && window.docx.Packer) return Promise.resolve(window.docx);
+      if (docxLibPromise) return docxLibPromise;
+      docxLibPromise = new Promise((resolve, reject) => {
+        let idx = 0;
+        const tryNext = () => {
+          if (idx >= DOCX_LIB_URLS.length) {
+            reject(new Error('docx-bibliotheek kon niet worden geladen'));
+            return;
+          }
+          const script = document.createElement('script');
+          script.src = DOCX_LIB_URLS[idx++];
+          script.async = true;
+          script.onload = () => window.docx && window.docx.Document ? resolve(window.docx) : tryNext();
+          script.onerror = tryNext;
+          document.head.appendChild(script);
+        };
+        tryNext();
+      });
+      return docxLibPromise;
+    }
+    const CRC32_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    async function deflateRawBytes(bytes) {
+      if (typeof CompressionStream !== 'undefined') {
+        const cs = new CompressionStream('deflate-raw');
+        const writer = cs.writable.getWriter();
+        writer.write(bytes);
+        writer.close();
+        const buf = await new Response(cs.readable).arrayBuffer();
+        return { data: new Uint8Array(buf), method: 8 };
+      }
+      return { data: bytes, method: 0 };
+    }
+    function toDosDateTime(date = new Date()) {
+      const year = Math.max(1980, date.getFullYear());
+      return {
+        dosDate: ((year - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate(),
+        dosTime: (date.getHours() << 11) | (date.getMinutes() << 5) | Math.floor(date.getSeconds() / 2)
+      };
+    }
+    async function createZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      const { dosDate, dosTime } = toDosDateTime(new Date());
+      let offset = 0;
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const rawBytes = entry.data instanceof Uint8Array ? entry.data : enc.encode(entry.data);
+        const checksum = crc32(rawBytes);
+        const compressed = await deflateRawBytes(rawBytes);
+        const compBytes = compressed.data;
+        const method = compressed.method;
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, method, true); lv.setUint16(10, dosTime, true); lv.setUint16(12, dosDate, true);
+        lv.setUint32(14, checksum, true); lv.setUint32(18, compBytes.length, true); lv.setUint32(22, rawBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+        localParts.push(localHeader, compBytes);
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true); cv.setUint16(10, method, true); cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true); cv.setUint32(16, checksum, true); cv.setUint32(20, compBytes.length, true);
+        cv.setUint32(24, rawBytes.length, true); cv.setUint16(28, nameBytes.length, true); cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+        centralParts.push(centralHeader);
+        offset += localHeader.length + compBytes.length;
+      }
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, eocd], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+    function xmlEsc(str) {
+      return String(str ?? '')
+        .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+    }
+    function buildStrictDocxBlobFallback(title, subtitle, sections) {
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>`;
+      const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>`;
+      const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/></Relationships>`;
+      const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+      const coreXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${xmlEsc(title)}</dc:title><dc:creator>Medicatie Kompas</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:created><dcterms:modified xsi:type="dcterms:W3CDTF">${nowIso}</dcterms:modified></cp:coreProperties>`;
+      const appXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Medicatie Kompas</Application></Properties>`;
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>`;
+      const settingsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:zoom w:percent="100"/></w:settings>`;
+      const borderXml = '<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:left w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:right w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="DCE5E3"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="DCE5E3"/></w:tblBorders>';
+      let bodyXml = `<w:p><w:pPr><w:spacing w:after="60"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="0F766E"/><w:sz w:val="32"/><w:szCs w:val="32"/></w:rPr><w:t>${xmlEsc(title)}</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after="180"/></w:pPr><w:r><w:rPr><w:color w:val="5C6F6B"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t>${xmlEsc(subtitle)}</w:t></w:r></w:p>`;
+      for (const sec of sections) {
+        if (sec.heading) bodyXml += `<w:p><w:pPr><w:spacing w:before="140" w:after="60"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="0F766E"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr><w:t>${xmlEsc(sec.heading)}</w:t></w:r></w:p>`;
+        if (sec.text) bodyXml += `<w:p><w:pPr><w:spacing w:after="100"/></w:pPr><w:r><w:rPr><w:color w:val="5C6F6B"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t>${xmlEsc(sec.text)}</w:t></w:r></w:p>`;
+        if (sec.table) {
+          const { headers, rows, colWidths } = sec.table;
+          const totalW = colWidths.reduce((a, b) => a + b, 0);
+          const gridCols = colWidths.map(w => `<w:gridCol w:w="${w}"/>`).join('');
+          const thCells = headers.map((h, i) => `<w:tc><w:tcPr><w:tcW w:w="${colWidths[i]}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="0F766E"/></w:tcPr><w:p><w:r><w:rPr><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="18"/></w:rPr><w:t>${xmlEsc(h)}</w:t></w:r></w:p></w:tc>`).join('');
+          const trXml = rows.map((row, rIdx) => {
+            const fill = rIdx % 2 === 1 ? 'F8FBFA' : 'FFFFFF';
+            const cells = row.map((cell, i) => {
+              const lines = Array.isArray(cell) ? cell : [cell];
+              const paras = lines.map((line, li) => `<w:p><w:r><w:rPr>${li === 0 && i === 0 ? '<w:b/>' : ''}<w:color w:val="${li > 0 ? '4A5568' : '162422'}"/><w:sz w:val="${li > 0 ? 16 : 18}"/></w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r></w:p>`).join('');
+              return `<w:tc><w:tcPr><w:tcW w:w="${colWidths[i]}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${fill}"/></w:tcPr>${paras}</w:tc>`;
+            }).join('');
+            return `<w:tr>${cells}</w:tr>`;
+          }).join('');
+          bodyXml += `<w:tbl><w:tblPr><w:tblW w:w="${totalW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${borderXml}</w:tblPr><w:tblGrid>${gridCols}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${thCells}</w:tr>${trXml}</w:tbl>`;
+        }
+      }
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850"/></w:sectPr></w:body></w:document>`;
+      return createZipBlob([
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: rels },
+        { name: 'docProps/core.xml', data: coreXml },
+        { name: 'docProps/app.xml', data: appXml },
+        { name: 'word/_rels/document.xml.rels', data: docRels },
+        { name: 'word/styles.xml', data: stylesXml },
+        { name: 'word/settings.xml', data: settingsXml },
+        { name: 'word/document.xml', data: documentXml }
+      ]);
+    }
+    async function buildDocxBlob(title, subtitle, sections) {
+      try {
+        const docx = await loadDocxLibrary();
+        const {
+          Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell,
+          WidthType, BorderStyle, ShadingType, AlignmentType, PageOrientation
+        } = docx;
+        const children = [
+          new Paragraph({ spacing: { after: 80 }, children: [new TextRun({ text: title, bold: true, size: 32, color: '0F766E', font: 'Calibri' })] }),
+          new Paragraph({ spacing: { after: 220 }, children: [new TextRun({ text: subtitle, size: 19, color: '5C6F6B', font: 'Calibri' })] })
+        ];
+        const cellBorder = { style: BorderStyle.SINGLE, size: 4, color: 'CBD5E1' };
+        for (const sec of sections) {
+          if (sec.heading) children.push(new Paragraph({ spacing: { before: 180, after: 80 }, children: [new TextRun({ text: sec.heading, bold: true, size: 22, color: '0F766E', font: 'Calibri' })] }));
+          if (sec.text) children.push(new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: sec.text, size: 18, color: '5C6F6B', font: 'Calibri' })] }));
+          if (sec.table) {
+            const { headers, rows, colWidths } = sec.table;
+            const totalDxa = colWidths.reduce((a, b) => a + b, 0);
+            const tableRows = [
+              new TableRow({
+                tableHeader: true,
+                children: headers.map((h, i) => new TableCell({
+                  width: { size: colWidths[i], type: WidthType.DXA },
+                  shading: { fill: '0F766E', type: ShadingType.CLEAR, color: 'auto' },
+                  margins: { top: 80, bottom: 80, left: 110, right: 110 },
+                  children: [new Paragraph({ alignment: AlignmentType.LEFT, children: [new TextRun({ text: String(h), bold: true, color: 'FFFFFF', size: 18, font: 'Calibri' })] })]
+                }))
+              }),
+              ...rows.map((row, rIdx) => new TableRow({
+                cantSplit: true,
+                children: row.map((cell, i) => {
+                  const lines = Array.isArray(cell) ? cell : [cell];
+                  const fill = rIdx % 2 === 1 ? 'F8FBFA' : 'FFFFFF';
+                  return new TableCell({
+                    width: { size: colWidths[i], type: WidthType.DXA },
+                    shading: { fill, type: ShadingType.CLEAR, color: 'auto' },
+                    margins: { top: 65, bottom: 65, left: 110, right: 110 },
+                    children: lines.map((line, li) => new Paragraph({
+                      spacing: { before: li === 0 ? 20 : 10, after: li === lines.length - 1 ? 20 : 10 },
+                      children: [new TextRun({ text: String(line ?? ''), bold: li === 0 && i === 0, size: li > 0 ? 16 : 18, color: li > 0 ? '4A5568' : '162422', font: 'Calibri' })]
+                    }))
+                  });
+                })
+              }))
+            ];
+            children.push(new Table({
+              width: { size: totalDxa, type: WidthType.DXA },
+              columnWidths: colWidths,
+              borders: { top: cellBorder, bottom: cellBorder, left: cellBorder, right: cellBorder, insideHorizontal: { style: BorderStyle.SINGLE, size: 4, color: 'DCE5E3' }, insideVertical: { style: BorderStyle.SINGLE, size: 4, color: 'DCE5E3' } },
+              rows: tableRows
+            }));
+          }
+        }
+        const doc = new Document({
+          creator: 'Medicatie Kompas',
+          title,
+          sections: [{ properties: { page: { size: { width: 11906, height: 16838, orientation: PageOrientation.PORTRAIT }, margin: { top: 850, right: 850, bottom: 850, left: 850 } } }, children }]
+        });
+        return await Packer.toBlob(doc);
+      } catch (err) {
+        return await buildStrictDocxBlobFallback(title, subtitle, sections);
+      }
+    }
+    function getActiveFeedbackBox() {
+      for (const v of ['dashboard', 'hospital', 'form', 'calendar', 'settings']) {
+        const sec = document.getElementById('view-' + v);
+        if (sec && !sec.classList.contains('hidden')) return document.getElementById('word-feedback-' + v);
+      }
+      return null;
+    }
+    function showExportFeedback(btn, message, isIconOnly = false) {
+      const pill = document.getElementById('save-status');
+      if (pill) {
+        pill.textContent = 'Bestand gedownload';
+        clearTimeout(pill._timer);
+        pill._timer = setTimeout(() => { pill.textContent = 'Opgeslagen op dit toestel'; }, 7000);
+      }
+      const box = getActiveFeedbackBox();
+      if (box) {
+        box.textContent = `✅ ${message}`;
+        box.classList.remove('hidden');
+        clearTimeout(box._hideTimer);
+        box._hideTimer = setTimeout(() => box.classList.add('hidden'), 14000);
+      }
+      if (btn) {
+        const prevHtml = btn.dataset.origHtml || btn.innerHTML;
+        btn.dataset.origHtml = prevHtml;
+        btn.classList.add('btn-word-done');
+        btn.innerHTML = isIconOnly ? '✅' : '✅ Gedownload (zie Downloads)';
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => { btn.classList.remove('btn-word-done'); btn.innerHTML = prevHtml; }, 9000);
+      }
+    }
+    function showWordDownloadFeedback(btn, filename, isIconOnly = false) {
+      showExportFeedback(btn, `Gedownload: ${filename} — open het bestand in Downloads om het in Word te bekijken.`, isIconOnly);
+    }
+    function triggerDownload(filename, blob) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-
-    function exportSingleWord(id) {
+    async function exportSingleWord(id, btn = null) {
       const m = state.meds.find(x => x.id === id);
       if (!m) return;
       const c = calcMed(m);
       const intakeStr = formatIntake(m);
       const safeName = m.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      const body = `
-        <h1 style="color:#0f766e;">Medicatie Kompas — ${escapeHtml(m.name)}</h1>
-        <p style="color:#5c6f6b;">Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen</p>
-        <table border="1" cellspacing="0" cellpadding="8" style="border-collapse:collapse; width:100%; border-color:#cbd5e1;">
-          <tr><th align="left" style="background:#e6f4f1;">Status</th><td>${c.statusText}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Waarvoor voorgeschreven</th><td>${m.indication ? escapeHtml(m.indication) : '—'}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Vervangmedicijn</th><td>${hasSub(m) ? escapeHtml(formatSubLine(m)) : '—'}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Tijdstip van inname</th><td>${intakeStr ? escapeHtml(intakeStr) : '—'}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Dagelijkse inname</th><td>${m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)} per dag`}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Aantal per doos</th><td>${m.asNeeded ? '—' : m.perBox}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Voorraad in huis</th><td>${m.asNeeded ? '—' : `${m.boxes} ${m.boxes === 1 ? 'doos' : 'dozen'}${m.loose > 0 ? ` + ${m.loose} los` : ''} (${c.total} st)`}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Nog voor</th><td>${c.daysLeft === null ? '—' : `${c.daysLeft} dagen`}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Bestellen tegen</th><td>${fmtDate(c.orderDate)}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Voorraad op rond</th><td>${fmtDate(c.endDate)}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Opmerking</th><td>${m.note ? escapeHtml(m.note) : '—'}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">Wisselwerkingen / combinaties</th><td>${m.interactions ? escapeHtml(m.interactions) : '—'}</td></tr>
-          <tr><th align="left" style="background:#e6f4f1;">BCFI Repertorium</th><td>https://www.bcfi.be/nl/chapters</td></tr>
-        </table>
-      `;
-      downloadWordDoc(`medicijn-${safeName || 'fiche'}.doc`, body);
+      const filename = `medicijn-${safeName || 'fiche'}.docx`;
+      const rows = [
+        ['Status', c.statusText],
+        ['Waarvoor voorgeschreven', m.indication || '—'],
+        ['Vervang / andere verpakking', hasSub(m) ? formatSubLine(m) : '—'],
+        ['Tijdstip van inname', intakeStr || '—'],
+        ['Dagelijkse inname', m.asNeeded ? 'Alleen indien nodig' : `${m.dailyDose} ${m.unit} per dag`],
+        ['Aantal per doos', m.asNeeded ? '—' : String(m.perBox)],
+        ['Voorraad in huis', m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''}${c.subAdded > 0 ? ` + ${c.subAdded} vervang` : ''} (${c.total} st)`],
+        ['Nog voor', c.daysLeft === null ? '—' : `${c.daysLeft} dagen`],
+        ['Bestellen tegen', fmtDate(c.orderDate)],
+        ['Voorraad op rond', fmtDate(c.endDate)],
+        ['Opmerking', m.note || '—'],
+        ['Wisselwerkingen / combinaties', m.interactions || '—']
+      ];
+      const blob = await buildDocxBlob(
+        `Medicatie Kompas — ${m.name}`,
+        `Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen`,
+        [{ table: { headers: ['Onderdeel', 'Gegevens'], rows, colWidths: [3200, 7000] } }]
+      );
+      triggerDownload(filename, blob);
+      showWordDownloadFeedback(btn, filename, true);
     }
-
-    function exportOverviewWord() {
+    async function exportOverviewWord(btn = null) {
       const active = sortAlpha(state.meds.filter(m => !m.archived));
+      const filename = `medicatie-kompas-overzicht-${fmtDate(startOfToday())}.docx`;
       const rows = active.map(m => {
         const c = calcMed(m);
         const intakeStr = formatIntake(m);
-        return `
-          <tr>
-            <td><strong>${escapeHtml(m.name)}</strong>${m.indication ? `<br/><span style="color:#4a3f12;font-size:11px;">Indicatie: ${escapeHtml(m.indication)}</span>` : ''}${hasSub(m) ? `<br/><span style="color:#0f5132;font-size:11px;">Vervang: ${escapeHtml(formatSubLine(m))}</span>` : ''}${m.note ? `<br/><span style="color:#5c6f6b;font-size:11px;">${escapeHtml(m.note)}</span>` : ''}${m.interactions ? `<br/><span style="color:#7c2d12;font-size:11px;">Let op: ${escapeHtml(m.interactions)}</span>` : ''}<br/><a href="https://www.bcfi.be/nl/chapters" style="font-size:11px;color:#0f766e;">BCFI Repertorium</a></td>
-            <td>${intakeStr ? escapeHtml(intakeStr) : '—'}</td>
-            <td>${m.asNeeded ? 'Indien nodig' : `${m.dailyDose} ${escapeHtml(m.unit)}`}</td>
-            <td>${m.asNeeded ? '—' : m.perBox}</td>
-            <td>${m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''} (${c.total})`}</td>
-            <td>${c.daysLeft === null ? '—' : `${c.daysLeft} d`}</td>
-            <td>${fmtDate(c.orderDate)}</td>
-            <td>${fmtDate(c.endDate)}</td>
-            <td>${c.statusText}</td>
-          </tr>
-        `;
-      }).join('');
-      const body = `
-        <h1 style="color:#0f766e;">Medicatie Kompas — Medicatielijst (A–Z)</h1>
-        <p style="color:#5c6f6b;">Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen | Aantal actieve medicijnen: ${active.length}</p>
-        <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; border-color:#cbd5e1; font-size:12px;">
-          <tr style="background:#0f766e; color:#ffffff;">
-            <th align="left">Geneesmiddel</th>
-            <th align="left">Tijdstip</th>
-            <th align="left">Per dag</th>
-            <th align="left">Per doos</th>
-            <th align="left">Voorraad</th>
-            <th align="left">Dagen</th>
-            <th align="left">Bestellen</th>
-            <th align="left">Op rond</th>
-            <th align="left">Status</th>
-          </tr>
-          ${rows || '<tr><td colspan="9">Geen medicijnen in de lijst.</td></tr>'}
-        </table>
-      `;
-      downloadWordDoc(`medicatie-kompas-overzicht-${fmtDate(startOfToday())}.doc`, body);
+        const medLines = [m.name];
+        if (m.indication) medLines.push(`Indicatie: ${m.indication}`);
+        if (hasSub(m)) medLines.push(`Vervang: ${formatSubLine(m)}`);
+        if (m.note) medLines.push(`Opmerking: ${m.note}`);
+        if (m.interactions) medLines.push(`Let op: ${m.interactions}`);
+        return [
+          medLines,
+          intakeStr || '—',
+          m.asNeeded ? 'Indien nodig' : `${m.dailyDose} ${m.unit}`,
+          m.asNeeded ? '—' : String(m.perBox),
+          m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''}${c.subAdded > 0 ? ` +${c.subAdded}` : ''} (${c.total})`,
+          c.daysLeft === null ? '—' : `${c.daysLeft} d`,
+          fmtDate(c.orderDate),
+          fmtDate(c.endDate),
+          c.statusText
+        ];
+      });
+      const sections = rows.length
+        ? [{ table: { headers: ['Geneesmiddel', 'Tijdstip', 'Per dag', 'Per doos', 'Voorraad', 'Dagen', 'Bestellen', 'Op rond', 'Status'], rows, colWidths: [2700, 1000, 800, 700, 1100, 650, 1050, 1050, 1100] } }]
+        : [{ text: 'Geen medicijnen in de lijst.' }];
+      const blob = await buildDocxBlob('Medicatie Kompas — Medicatielijst (A–Z)', `Datum: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen | Aantal actieve medicijnen: ${active.length}`, sections);
+      triggerDownload(filename, blob);
+      showWordDownloadFeedback(btn, filename, false);
     }
-
-    function exportCalendarWord() {
-      const monthNames = [
-        'Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni',
-        'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'
-      ];
+    async function exportCalendarWord(btn = null) {
+      const monthNames = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
+      const filename = `medicatie-kompas-kalender-${calYear}.docx`;
       const byMonth = Array.from({ length: 12 }, () => []);
       sortAlpha(state.meds.filter(m => !m.archived && !m.asNeeded)).forEach(m => {
         const c = calcMed(m);
-        if (c.orderDate && c.orderDate.getFullYear() === calYear) {
-          byMonth[c.orderDate.getMonth()].push({ date: c.orderDate, type: 'Bestellen', name: m.name });
-        }
-        if (c.endDate && c.endDate.getFullYear() === calYear) {
-          byMonth[c.endDate.getMonth()].push({ date: c.endDate, type: 'Voorraad op', name: m.name });
-        }
+        if (c.orderDate && c.orderDate.getFullYear() === calYear) byMonth[c.orderDate.getMonth()].push({ date: c.orderDate, type: 'Bestellen', name: m.name });
+        if (c.endDate && c.endDate.getFullYear() === calYear) byMonth[c.endDate.getMonth()].push({ date: c.endDate, type: 'Voorraad op', name: m.name });
       });
-
-      let sections = '';
+      const sections = [];
       for (let m = 0; m < 12; m++) {
         const items = byMonth[m].sort((a, b) => a.date - b.date || a.name.localeCompare(b.name, 'nl'));
-        sections += `<h3 style="color:#0f766e; margin-bottom:4px;">${monthNames[m]} ${calYear}</h3>`;
-        if (items.length === 0) {
-          sections += `<p style="margin-top:0; color:#5c6f6b; font-size:12px;">Geen bestel- of einddatum in deze maand.</p>`;
-        } else {
-          sections += `<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse; width:100%; border-color:#cbd5e1; font-size:12px; margin-bottom:10px;">
-            <tr style="background:#e6f4f1;"><th align="left">Datum</th><th align="left">Medicijn</th><th align="left">Actie</th></tr>
-            ${items.map(it => `<tr><td>${fmtDate(it.date)}</td><td>${escapeHtml(it.name)}</td><td>${it.type}</td></tr>`).join('')}
-          </table>`;
-        }
+        if (items.length === 0) sections.push({ heading: `${monthNames[m]} ${calYear}`, text: 'Geen bestel- of einddatum in deze maand.' });
+        else sections.push({ heading: `${monthNames[m]} ${calYear}`, table: { headers: ['Datum', 'Medicijn', 'Actie'], rows: items.map(it => [fmtDate(it.date), it.name, it.type]), colWidths: [2000, 6000, 2200] } });
       }
-
-      const body = `
-        <h1 style="color:#0f766e;">Medicatie Kompas — Kalender ${calYear}</h1>
-        <p style="color:#5c6f6b;">Aangemaakt op: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen</p>
-        ${sections}
-      `;
-      downloadWordDoc(`medicatie-kompas-kalender-${calYear}.doc`, body);
+      const blob = await buildDocxBlob(`Medicatie Kompas — Kalender ${calYear}`, `Aangemaakt op: ${fmtDate(startOfToday())} | Bestelreserve: ${state.reserveDays} dagen`, sections);
+      triggerDownload(filename, blob);
+      showWordDownloadFeedback(btn, filename, false);
     }
-
+    function getHospitalRows() {
+      return sortAlpha(state.meds.filter(m => !m.archived)).map(m => {
+        const c = calcMed(m);
+        return {
+          name: m.name,
+          intake: formatIntake(m) || '—',
+          frequency: m.asNeeded ? 'Indien nodig' : `${m.dailyDose}× / dag`,
+          unit: m.unit || 'compr',
+          stock: m.asNeeded ? '—' : `${m.boxes}d${m.loose > 0 ? ` + ${m.loose}` : ''} (${c.total})`,
+          substitute: hasSub(m) ? formatSubLine(m) : '—',
+          notes: [m.note, m.interactions ? `Let op: ${m.interactions}` : ''].filter(Boolean).join(' · ') || '—'
+        };
+      });
+    }
+    function renderHospitalView() {
+      const rows = getHospitalRows();
+      const fixedCount = rows.filter(r => r.frequency !== 'Indien nodig').length;
+      document.getElementById('hosp-date').textContent = fmtDate(startOfToday());
+      document.getElementById('hosp-reserve').textContent = state.reserveDays;
+      document.getElementById('hosp-count').textContent = rows.length;
+      document.getElementById('hosp-fixed-count').textContent = fixedCount;
+      document.getElementById('hosp-prn-count').textContent = rows.length - fixedCount;
+      const tbody = document.getElementById('hospital-table-body');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">Geen actieve medicijnen om weer te geven.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${escapeHtml(r.intake)}</td>
+          <td><strong>${escapeHtml(r.frequency)}</strong></td>
+          <td>${escapeHtml(r.unit)}</td>
+          <td>${escapeHtml(r.substitute)}</td>
+          <td>${escapeHtml(r.notes)}</td>
+        </tr>
+      `).join('');
+    }
+    function printHospitalList() {
+      const rows = getHospitalRows();
+      const patient = (document.getElementById('hosp-patient')?.value || '').trim();
+      const dob = (document.getElementById('hosp-dob')?.value || '').trim();
+      const area = document.getElementById('hospital-print-area');
+      const metaParts = [`Datum: ${fmtDate(startOfToday())}`, `Aantal medicijnen: ${rows.length}`];
+      if (patient) metaParts.unshift(`Patiënt: ${escapeHtml(patient)}`);
+      if (dob) metaParts.push(`Geboortedatum: ${escapeHtml(dob)}`);
+      area.innerHTML = `
+        <div style="font-family:Arial,sans-serif; color:#162422;">
+          <h1 style="color:#0f766e; margin:0 0 4px; font-size:20px;">Medicatie Kompas — Ziekenhuis- &amp; Dokterslijst</h1>
+          <p style="margin:0 0 12px; color:#475569; font-size:12.5px;">${metaParts.join(' · ')}</p>
+          <table style="width:100%; border-collapse:collapse; font-size:11.5px;">
+            <thead>
+              <tr style="background:#0f766e; color:#fff;">
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Geneesmiddel</th>
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Tijdstip</th>
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Freq./dag</th>
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Eenheid</th>
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Vervang / verpakking</th>
+                <th style="padding:6px; border:1px solid #94a3b8; text-align:left;">Opmerking</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td style="padding:6px; border:1px solid #cbd5e1;"><strong>${escapeHtml(r.name)}</strong></td>
+                  <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHtml(r.intake)}</td>
+                  <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHtml(r.frequency)}</td>
+                  <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHtml(r.unit)}</td>
+                  <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHtml(r.substitute)}</td>
+                  <td style="padding:6px; border:1px solid #cbd5e1;">${escapeHtml(r.notes)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      document.body.classList.remove('print-single');
+      document.body.classList.add('print-hospital');
+      window.print();
+      setTimeout(() => { document.body.classList.remove('print-hospital'); }, 300);
+    }
+    function exportHospitalCsv(btn = null) {
+      const rows = getHospitalRows();
+      const headers = ['Geneesmiddel', 'Tijdstip', 'Frequentie per dag', 'Eenheid', 'Vervang / andere verpakking', 'Opmerking / let op'];
+      const escCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const lines = [headers.map(escCsv).join(';'), ...rows.map(r => [r.name, r.intake, r.frequency, r.unit, r.substitute, r.notes].map(escCsv).join(';'))];
+      const filename = `ziekenhuis-medicatielijst-${fmtDate(startOfToday())}.csv`;
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      triggerDownload(filename, blob);
+      showExportFeedback(btn, `Gedownload: ${filename} — opent direct in Excel (puntkomma-gescheiden).`, false);
+    }
+    async function exportHospitalWord(btn = null) {
+      const rows = getHospitalRows();
+      const patient = (document.getElementById('hosp-patient')?.value || '').trim();
+      const dob = (document.getElementById('hosp-dob')?.value || '').trim();
+      const filename = `ziekenhuis-medicatielijst-${fmtDate(startOfToday())}.docx`;
+      const subtitleParts = [`Datum: ${fmtDate(startOfToday())}`, `Aantal: ${rows.length}`];
+      if (patient) subtitleParts.unshift(`Patiënt: ${patient}`);
+      if (dob) subtitleParts.push(`Geboortedatum: ${dob}`);
+      const blob = await buildDocxBlob('Medicatie Kompas — Ziekenhuis- & Dokterslijst', subtitleParts.join(' | '), [{
+        table: { headers: ['Geneesmiddel', 'Tijdstip', 'Freq./dag', 'Eenheid', 'Vervang / verpakking', 'Opmerking'], rows: rows.map(r => [r.name, r.intake, r.frequency, r.unit, r.substitute, r.notes]), colWidths: [2200, 1400, 1100, 950, 2050, 2400] }
+      }]);
+      triggerDownload(filename, blob);
+      showWordDownloadFeedback(btn, filename, false);
+    }
     function saveReserve() {
       const val = parseInt(document.getElementById('s-reserve').value, 10);
       if (!val || val < 1 || val > 90) {
@@ -1899,18 +2596,15 @@
       state.reserveDays = val;
       persistState('Reserve opgeslagen');
     }
-
     function exportBackup() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const stamp = fmtDate(startOfToday());
       a.href = url;
-      a.download = `medicatie-kompas-backup-${stamp}.json`;
+      a.download = `medicatie-kompas-backup-${fmtDate(startOfToday())}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
-
     function importBackup(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1939,15 +2633,16 @@
       reader.readAsText(file);
       event.target.value = '';
     }
-
+    function resetToDefaults() {
+      if (!confirm('Weet je zeker dat je alle medicijnen wilt wissen en opnieuw wilt beginnen met een lege lijst?')) return;
+      state = { reserveDays: 14, meds: JSON.parse(JSON.stringify(DEFAULT_MEDS)) };
+      persistState('Lijst leeggemaakt');
+      renderSettings();
+    }
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
-
     renderDashboard();
   </script>
 </body>
